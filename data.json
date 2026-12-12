@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T13:44:21.658603+00:00",
+  "generated_at": "2026-12-12T14:31:32.942110+00:00",
   "repo": "srikanthlogic/TNGazette",
   "branch": "main",
   "stats": {
@@ -9,7 +9,7 @@
       "dead404": 434,
       "unchecked": 0,
       "other": 0,
-      "wayback": 9062,
+      "wayback": 9175,
       "reachable": 12058,
       "distinct_urls": 8302,
       "last_checked": "2026-12-12T12:52:11.885509+00:00"
@@ -184,7 +184,7 @@
         "dead404": 30,
         "unchecked": 0,
         "other": 0,
-        "wayback": 101,
+        "wayback": 214,
         "reachable": 659
       },
       {
@@ -487,6 +487,24 @@
       {
         "date": "2026-12-12",
         "author": "TNGazette Bot",
+        "subject": "archive: resumable Wayback archiver for 2023-2026 PDFs + weekly step",
+        "sha": "8241d42"
+      },
+      {
+        "date": "2026-12-12",
+        "author": "TNGazette Bot",
+        "subject": "tests: import gazette_db in build-site test",
+        "sha": "6a6fdff"
+      },
+      {
+        "date": "2026-12-12",
+        "author": "TNGazette Bot",
+        "subject": "tests: derive site totals from DB instead of hardcoding (weekly refresh changes them)",
+        "sha": "cd74f67"
+      },
+      {
+        "date": "2026-12-12",
+        "author": "TNGazette Bot",
         "subject": "site: clarify hero stats units (entries vs distinct PDFs vs Wayback-backed entries)",
         "sha": "f680f77"
       },
@@ -537,30 +555,12 @@
         "author": "srikanthlogic",
         "subject": "Update scraper for 2026 site redesign and backfill 2008-2026",
         "sha": "f6eb575"
-      },
-      {
-        "date": "2026-05-19",
-        "author": "srikanthlogic",
-        "subject": "v2: Complete rewrite with SQLite DB, URL pattern engine, 404 checker",
-        "sha": "1152b95"
-      },
-      {
-        "date": "2023-10-29",
-        "author": "Srikanth L",
-        "subject": "Merge pull request #11 from DigitalIndiaArchiver/2023OctRun",
-        "sha": "6a380c5"
-      },
-      {
-        "date": "2023-10-29",
-        "author": "Srikanth",
-        "subject": "Run Archiver",
-        "sha": "9b8d5b8"
       }
     ],
     "contributors": {
       "Srikanth L": 22,
+      "TNGazette Bot": 10,
       "srikanthlogic": 8,
-      "TNGazette Bot": 7,
       "Srikanth": 4,
       "github-actions[bot]": 4,
       "dependabot[bot]": 1
@@ -568,13 +568,46 @@
   },
   "runs": [
     {
+      "name": "Datasette check",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "push",
+      "branch": "main",
+      "created_at": "2026-12-12T14:31:12Z",
+      "duration_min": 0.3,
+      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/48985890842",
+      "run_number": 3
+    },
+    {
       "name": "Deploy GitHub Pages",
       "status": "in_progress",
       "conclusion": null,
       "event": "push",
       "branch": "main",
-      "created_at": "2026-12-12T13:43:59Z",
+      "created_at": "2026-12-12T14:31:12Z",
       "duration_min": 0.1,
+      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/48985890831",
+      "run_number": 7
+    },
+    {
+      "name": "pages build and deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "dynamic",
+      "branch": "gh-pages",
+      "created_at": "2026-12-12T13:44:25Z",
+      "duration_min": 0.4,
+      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/48981358699",
+      "run_number": 9
+    },
+    {
+      "name": "Deploy GitHub Pages",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "push",
+      "branch": "main",
+      "created_at": "2026-12-12T13:43:59Z",
+      "duration_min": 0.5,
       "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/48981320529",
       "run_number": 6
     },
@@ -782,7 +815,7 @@
       "file": "tngazette.db",
       "size_bytes": 21491712,
       "size": "20.5 MB",
-      "sha256": "091aa047c25da844e8e9158b5eac92d85d1f8d333eb6824b7e9409f39ee9e028",
+      "sha256": "9f33a15d6de4251c756ecf624827caa535f5a0984723b85709fedf956672fa30",
       "modified_in_git": "2026-12-12",
       "url": "artifacts/tngazette.db",
       "kind": "SQLite DB"
