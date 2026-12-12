@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T17:19:55.699874+00:00",
+  "generated_at": "2026-12-12T18:42:54.921142+00:00",
   "repo": "srikanthlogic/TNGazette",
   "branch": "main",
   "stats": {
@@ -487,6 +487,30 @@
       {
         "date": "2026-12-12",
         "author": "TNGazette Bot",
+        "subject": "site: merge org docs pages (overview/data/archives/about/daily) into one Pages site",
+        "sha": "5852dacd"
+      },
+      {
+        "date": "2026-12-12",
+        "author": "TNGazette Bot",
+        "subject": "ci: install requirements in datasette check (scraper init needs requests/bs4/lxml)",
+        "sha": "eb343c8d"
+      },
+      {
+        "date": "2026-12-12",
+        "author": "TNGazette Bot",
+        "subject": "ci: init DB from CSVs before datasette inspect (no committed DB on org tree)",
+        "sha": "42f7ce6c"
+      },
+      {
+        "date": "2026-12-12",
+        "author": "TNGazette Bot",
+        "subject": "ci: fix preview checkout for cross-repo PRs (drop explicit head_ref)",
+        "sha": "0958c25e"
+      },
+      {
+        "date": "2026-12-12",
+        "author": "TNGazette Bot",
         "subject": "site: COALESCE stats sums so a freshly imported DB builds (found during upstream port)",
         "sha": "4107532a"
       },
@@ -531,35 +555,11 @@
         "author": "TNGazette Bot",
         "subject": "video: replace mocked search bar with real site search UI captures",
         "sha": "681d4c50"
-      },
-      {
-        "date": "2026-12-12",
-        "author": "TNGazette Bot",
-        "subject": "docs: add Tamil launch film (70s) alongside English version",
-        "sha": "3cdc5d2c"
-      },
-      {
-        "date": "2026-12-12",
-        "author": "TNGazette Bot",
-        "subject": "docs: launch film in README, refresh data table, add AGENTS.md",
-        "sha": "781ac677"
-      },
-      {
-        "date": "2026-12-12",
-        "author": "TNGazette Bot",
-        "subject": "archive: resumable Wayback archiver for 2023-2026 PDFs + weekly step",
-        "sha": "8241d424"
-      },
-      {
-        "date": "2026-12-12",
-        "author": "TNGazette Bot",
-        "subject": "tests: import gazette_db in build-site test",
-        "sha": "6a6fdffc"
       }
     ],
     "contributors": {
+      "TNGazette Bot": 24,
       "Srikanth L": 22,
-      "TNGazette Bot": 20,
       "srikanthlogic": 8,
       "Srikanth": 4,
       "github-actions[bot]": 4,
@@ -573,19 +573,96 @@
       "conclusion": null,
       "event": "push",
       "branch": "main",
+      "created_at": "2026-12-12T18:42:20Z",
+      "duration_min": 0.0,
+      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/49011592985",
+      "run_number": 13
+    },
+    {
+      "name": "Datasette check",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "push",
+      "branch": "main",
+      "created_at": "2026-12-12T18:34:08Z",
+      "duration_min": 0.5,
+      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/49010738533",
+      "run_number": 5
+    },
+    {
+      "name": "pages build and deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "dynamic",
+      "branch": "gh-pages",
+      "created_at": "2026-12-12T18:32:56Z",
+      "duration_min": 0.5,
+      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/49010614581",
+      "run_number": 17
+    },
+    {
+      "name": "Datasette check",
+      "status": "completed",
+      "conclusion": "failure",
+      "event": "push",
+      "branch": "main",
+      "created_at": "2026-12-12T18:32:49Z",
+      "duration_min": 0.3,
+      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/49010603414",
+      "run_number": 4
+    },
+    {
+      "name": "Deploy branch preview",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "push",
+      "branch": "preview-fix-test",
+      "created_at": "2026-12-12T18:32:26Z",
+      "duration_min": 0.5,
+      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/49010563963",
+      "run_number": 4
+    },
+    {
+      "name": "pages build and deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "dynamic",
+      "branch": "gh-pages",
+      "created_at": "2026-12-12T17:20:04Z",
+      "duration_min": 0.5,
+      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/49003078194",
+      "run_number": 16
+    },
+    {
+      "name": "pages build and deployment",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "event": "dynamic",
+      "branch": "gh-pages",
+      "created_at": "2026-12-12T17:19:58Z",
+      "duration_min": 0.2,
+      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/49003066011",
+      "run_number": 15
+    },
+    {
+      "name": "Deploy GitHub Pages",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "push",
+      "branch": "main",
       "created_at": "2026-12-12T17:19:26Z",
-      "duration_min": 0.1,
+      "duration_min": 0.6,
       "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/49003010909",
       "run_number": 12
     },
     {
       "name": "Deploy branch preview",
-      "status": "in_progress",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "success",
       "event": "push",
       "branch": "port-v2-to-upstream",
       "created_at": "2026-12-12T17:19:19Z",
-      "duration_min": 0.1,
+      "duration_min": 0.8,
       "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/49002999681",
       "run_number": 3
     },
@@ -819,83 +896,6 @@
       "duration_min": 0.5,
       "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/48974657793",
       "run_number": 5
-    },
-    {
-      "name": "Datasette check",
-      "status": "completed",
-      "conclusion": "success",
-      "event": "push",
-      "branch": "main",
-      "created_at": "2026-12-12T12:32:36Z",
-      "duration_min": 0.3,
-      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/48974627832",
-      "run_number": 2
-    },
-    {
-      "name": "Deploy GitHub Pages",
-      "status": "completed",
-      "conclusion": "success",
-      "event": "push",
-      "branch": "main",
-      "created_at": "2026-12-12T12:32:36Z",
-      "duration_min": 0.3,
-      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/48974627796",
-      "run_number": 2
-    },
-    {
-      "name": "pages build and deployment",
-      "status": "completed",
-      "conclusion": "success",
-      "event": "dynamic",
-      "branch": "gh-pages",
-      "created_at": "2026-12-12T12:30:35Z",
-      "duration_min": 0.5,
-      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/48974435316",
-      "run_number": 4
-    },
-    {
-      "name": "Deploy GitHub Pages",
-      "status": "completed",
-      "conclusion": "success",
-      "event": "push",
-      "branch": "main",
-      "created_at": "2026-12-12T12:30:14Z",
-      "duration_min": 0.4,
-      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/48974397152",
-      "run_number": 1
-    },
-    {
-      "name": "Deploy Datasette",
-      "status": "completed",
-      "conclusion": "failure",
-      "event": "push",
-      "branch": "main",
-      "created_at": "2026-12-12T12:30:14Z",
-      "duration_min": 0.4,
-      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/48974397104",
-      "run_number": 1
-    },
-    {
-      "name": "pages build and deployment",
-      "status": "completed",
-      "conclusion": "success",
-      "event": "dynamic",
-      "branch": "gh-pages",
-      "created_at": "2026-12-12T12:16:29Z",
-      "duration_min": 0.4,
-      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/48973127177",
-      "run_number": 3
-    },
-    {
-      "name": "pages build and deployment",
-      "status": "completed",
-      "conclusion": "cancelled",
-      "event": "dynamic",
-      "branch": "gh-pages",
-      "created_at": "2026-12-12T12:16:26Z",
-      "duration_min": 0.1,
-      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/48973122997",
-      "run_number": 2
     }
   ],
   "artifacts": [
