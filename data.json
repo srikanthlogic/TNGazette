@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T16:42:22.082857+00:00",
+  "generated_at": "2026-12-12T17:19:55.699874+00:00",
   "repo": "srikanthlogic/TNGazette",
   "branch": "main",
   "stats": {
@@ -487,79 +487,79 @@
       {
         "date": "2026-12-12",
         "author": "TNGazette Bot",
+        "subject": "site: COALESCE stats sums so a freshly imported DB builds (found during upstream port)",
+        "sha": "4107532a"
+      },
+      {
+        "date": "2026-12-12",
+        "author": "TNGazette Bot",
         "subject": "site: prominent top language toggle + cache-busted CSS/JS per deploy",
-        "sha": "5722c27"
+        "sha": "5722c27a"
       },
       {
         "date": "2026-12-12",
         "author": "TNGazette Bot",
         "subject": "search: Tamil query expansion via EN-equivalent dictionary (OR per token, substring stems)",
-        "sha": "5384b42"
+        "sha": "5384b429"
       },
       {
         "date": "2026-12-12",
         "author": "TNGazette Bot",
         "subject": "video(ta): use Tamil site captures (hero, search, browse) in Tamil film",
-        "sha": "abc99c2"
+        "sha": "abc99c2e"
       },
       {
         "date": "2026-12-12",
         "author": "TNGazette Bot",
         "subject": "site: bilingual EN/TA landing + AEO discovery files (llms.txt, robots, sitemap, security.txt, JSON-LD)",
-        "sha": "aff84be"
+        "sha": "aff84bec"
       },
       {
         "date": "2026-12-12",
         "author": "TNGazette Bot",
         "subject": "site: prominent hero search + year filter + ?q= deep links",
-        "sha": "3ad5e72"
+        "sha": "3ad5e729"
       },
       {
         "date": "2026-12-12",
         "author": "TNGazette Bot",
         "subject": "video: animate real typing into the actual search input (both cuts)",
-        "sha": "a1c5724"
+        "sha": "a1c5724b"
       },
       {
         "date": "2026-12-12",
         "author": "TNGazette Bot",
         "subject": "video: replace mocked search bar with real site search UI captures",
-        "sha": "681d4c5"
+        "sha": "681d4c50"
       },
       {
         "date": "2026-12-12",
         "author": "TNGazette Bot",
         "subject": "docs: add Tamil launch film (70s) alongside English version",
-        "sha": "3cdc5d2"
+        "sha": "3cdc5d2c"
       },
       {
         "date": "2026-12-12",
         "author": "TNGazette Bot",
         "subject": "docs: launch film in README, refresh data table, add AGENTS.md",
-        "sha": "781ac67"
+        "sha": "781ac677"
       },
       {
         "date": "2026-12-12",
         "author": "TNGazette Bot",
         "subject": "archive: resumable Wayback archiver for 2023-2026 PDFs + weekly step",
-        "sha": "8241d42"
+        "sha": "8241d424"
       },
       {
         "date": "2026-12-12",
         "author": "TNGazette Bot",
         "subject": "tests: import gazette_db in build-site test",
-        "sha": "6a6fdff"
-      },
-      {
-        "date": "2026-12-12",
-        "author": "TNGazette Bot",
-        "subject": "tests: derive site totals from DB instead of hardcoding (weekly refresh changes them)",
-        "sha": "cd74f67"
+        "sha": "6a6fdffc"
       }
     ],
     "contributors": {
       "Srikanth L": 22,
-      "TNGazette Bot": 19,
+      "TNGazette Bot": 20,
       "srikanthlogic": 8,
       "Srikanth": 4,
       "github-actions[bot]": 4,
@@ -573,8 +573,41 @@
       "conclusion": null,
       "event": "push",
       "branch": "main",
-      "created_at": "2026-12-12T16:42:01Z",
+      "created_at": "2026-12-12T17:19:26Z",
       "duration_min": 0.1,
+      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/49003010909",
+      "run_number": 12
+    },
+    {
+      "name": "Deploy branch preview",
+      "status": "in_progress",
+      "conclusion": null,
+      "event": "push",
+      "branch": "port-v2-to-upstream",
+      "created_at": "2026-12-12T17:19:19Z",
+      "duration_min": 0.1,
+      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/49002999681",
+      "run_number": 3
+    },
+    {
+      "name": "pages build and deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "dynamic",
+      "branch": "gh-pages",
+      "created_at": "2026-12-12T16:42:25Z",
+      "duration_min": 0.7,
+      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/48999186157",
+      "run_number": 14
+    },
+    {
+      "name": "Deploy GitHub Pages",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "push",
+      "branch": "main",
+      "created_at": "2026-12-12T16:42:01Z",
+      "duration_min": 0.4,
       "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/48999145994",
       "run_number": 11
     },
@@ -863,39 +896,6 @@
       "duration_min": 0.1,
       "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/48973122997",
       "run_number": 2
-    },
-    {
-      "name": "pages build and deployment",
-      "status": "completed",
-      "conclusion": "cancelled",
-      "event": "dynamic",
-      "branch": "gh-pages",
-      "created_at": "2026-12-12T12:16:14Z",
-      "duration_min": 0.2,
-      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/48973106866",
-      "run_number": 1
-    },
-    {
-      "name": "Deploy branch preview",
-      "status": "completed",
-      "conclusion": "success",
-      "event": "push",
-      "branch": "v2-rewrite",
-      "created_at": "2026-12-12T12:15:50Z",
-      "duration_min": 0.4,
-      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/48973068318",
-      "run_number": 2
-    },
-    {
-      "name": "Deploy branch preview",
-      "status": "completed",
-      "conclusion": "cancelled",
-      "event": "push",
-      "branch": "v2-rewrite",
-      "created_at": "2026-12-12T12:15:38Z",
-      "duration_min": 0.3,
-      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/48973049904",
-      "run_number": 1
     }
   ],
   "artifacts": [
