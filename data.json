@@ -1,29 +1,29 @@
 {
-  "generated_at": "2026-12-12T12:45:24.106404+00:00",
+  "generated_at": "2026-12-12T12:53:14.090329+00:00",
   "repo": "srikanthlogic/TNGazette",
   "branch": "main",
   "stats": {
     "extraordinary": {
-      "total": 12162,
-      "live": 11728,
+      "total": 12165,
+      "live": 11731,
       "dead404": 434,
       "unchecked": 0,
       "other": 0,
-      "wayback": 9046,
-      "reachable": 12039,
-      "distinct_urls": 8299,
-      "last_checked": "2026-12-09T17:43:26.097046"
+      "wayback": 9062,
+      "reachable": 12058,
+      "distinct_urls": 8302,
+      "last_checked": "2026-12-12T12:52:11.885509+00:00"
     },
     "gazettes": {
-      "total": 8182,
-      "live": 8112,
+      "total": 8183,
+      "live": 8113,
       "dead404": 66,
       "unchecked": 0,
       "other": 4,
       "wayback": 6469,
-      "reachable": 8140,
-      "distinct_urls": 8146,
-      "last_checked": "2026-12-09T17:52:02.619588"
+      "reachable": 8141,
+      "distinct_urls": 8147,
+      "last_checked": "2026-12-12T12:52:15.228780+00:00"
     },
     "gazette_issues_total": 932,
     "extraordinary_by_year": [
@@ -124,8 +124,8 @@
         "dead404": 14,
         "unchecked": 0,
         "other": 0,
-        "wayback": 729,
-        "reachable": 768
+        "wayback": 738,
+        "reachable": 777
       },
       {
         "year": 2018,
@@ -144,8 +144,8 @@
         "dead404": 28,
         "unchecked": 0,
         "other": 0,
-        "wayback": 665,
-        "reachable": 696
+        "wayback": 668,
+        "reachable": 699
       },
       {
         "year": 2020,
@@ -164,8 +164,8 @@
         "dead404": 17,
         "unchecked": 0,
         "other": 0,
-        "wayback": 786,
-        "reachable": 831
+        "wayback": 790,
+        "reachable": 835
       },
       {
         "year": 2022,
@@ -209,13 +209,13 @@
       },
       {
         "year": 2026,
-        "total": 513,
-        "live": 513,
+        "total": 516,
+        "live": 516,
         "dead404": 0,
         "unchecked": 0,
         "other": 0,
         "wayback": 0,
-        "reachable": 513
+        "reachable": 516
       }
     ],
     "gazettes_by_year": [
@@ -401,13 +401,13 @@
       },
       {
         "year": 2026,
-        "total": 405,
-        "live": 405,
+        "total": 406,
+        "live": 406,
         "dead404": 0,
         "unchecked": 0,
         "other": 0,
         "wayback": 0,
-        "reachable": 405
+        "reachable": 406
       }
     ],
     "years": [
@@ -487,6 +487,12 @@
       {
         "date": "2026-12-12",
         "author": "TNGazette Bot",
+        "subject": "Auto-refresh: 2026-12-12",
+        "sha": "19228d2"
+      },
+      {
+        "date": "2026-12-12",
+        "author": "TNGazette Bot",
         "subject": "site: end-user landing page at root, repo dashboard moves to /dashboard.html",
         "sha": "44380ac"
       },
@@ -549,18 +555,12 @@
         "author": "github-actions[bot]",
         "subject": "Update GitHub Action Versions",
         "sha": "873180b"
-      },
-      {
-        "date": "2023-06-08",
-        "author": "Srikanth L",
-        "subject": "Merge pull request #9 from DigitalIndiaArchiver/dependabot/pip/requests-2.31.0",
-        "sha": "0eda28a"
       }
     ],
     "contributors": {
       "Srikanth L": 22,
       "srikanthlogic": 8,
-      "TNGazette Bot": 4,
+      "TNGazette Bot": 5,
       "Srikanth": 4,
       "github-actions[bot]": 4,
       "dependabot[bot]": 1
@@ -571,10 +571,43 @@
       "name": "Deploy GitHub Pages",
       "status": "in_progress",
       "conclusion": null,
+      "event": "workflow_run",
+      "branch": "main",
+      "created_at": "2026-12-12T12:52:53Z",
+      "duration_min": 0.1,
+      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/48976523747",
+      "run_number": 4
+    },
+    {
+      "name": "Weekly Gazette Refresh",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "workflow_dispatch",
+      "branch": "main",
+      "created_at": "2026-12-12T12:49:46Z",
+      "duration_min": 3.1,
+      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/48976227281",
+      "run_number": 1
+    },
+    {
+      "name": "pages build and deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "dynamic",
+      "branch": "gh-pages",
+      "created_at": "2026-12-12T12:45:27Z",
+      "duration_min": 0.4,
+      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/48975830059",
+      "run_number": 6
+    },
+    {
+      "name": "Deploy GitHub Pages",
+      "status": "completed",
+      "conclusion": "success",
       "event": "push",
       "branch": "main",
       "created_at": "2026-12-12T12:45:08Z",
-      "duration_min": 0.1,
+      "duration_min": 0.3,
       "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/48975796121",
       "run_number": 3
     },
@@ -705,25 +738,25 @@
       "file": "tngazette.db",
       "size_bytes": 21491712,
       "size": "20.5 MB",
-      "sha256": "b6a5e1a787738827640424e6ae9bb1558a7946ef76ca847e3632509113310650",
-      "modified_in_git": "2026-12-09",
+      "sha256": "091aa047c25da844e8e9158b5eac92d85d1f8d333eb6824b7e9409f39ee9e028",
+      "modified_in_git": "2026-12-12",
       "url": "artifacts/tngazette.db",
       "kind": "SQLite DB"
     },
     {
       "file": "ExtraOrdinaryGazattes.csv",
-      "size_bytes": 7001594,
+      "size_bytes": 7005600,
       "size": "6.7 MB",
-      "sha256": "c72fcf6b127ef3a53da7aed603509d47be55f486b77f856e601e3ccf723b2075",
+      "sha256": "0225bc40858bb5e28ab31dfdb6e52178d0aa827e82db3fccfb50a72c7c785971",
       "modified_in_git": "2026-12-12",
       "url": "artifacts/ExtraOrdinaryGazattes.csv",
       "kind": "CSV export"
     },
     {
       "file": "Gazattes.csv",
-      "size_bytes": 4895359,
+      "size_bytes": 4896042,
       "size": "4.7 MB",
-      "sha256": "9401c93d70c85ab76c94b6e639335f2abd56abaef6618b1cf87ae8eaa9117d52",
+      "sha256": "334bd2e1f6485e67630b26d4e66ef91bcbaafb19b3951fcd20632d752915cfbb",
       "modified_in_git": "2026-12-12",
       "url": "artifacts/Gazattes.csv",
       "kind": "CSV export"
@@ -763,6 +796,15 @@
       "modified_in_git": "2023-10-29",
       "url": "artifacts/GazatteIssues_2023.csv",
       "kind": "CSV export"
+    },
+    {
+      "file": "REPORT.txt",
+      "size_bytes": 3682,
+      "size": "3.6 KB",
+      "sha256": "4f7e59a6c2c2a6f4b43ff64afbfcd626581c3f67b5bbf9c16ac0dcddc777b808",
+      "modified_in_git": "2026-12-12",
+      "url": "artifacts/REPORT.txt",
+      "kind": "Report"
     }
   ],
   "source_site": {
@@ -772,32 +814,32 @@
   "landing": {
     "samples": [
       {
-        "issue_no": 514,
+        "issue_no": 522,
+        "issue_date": "2026-12-10",
+        "gazette_number": "Part II - Section 2",
+        "subject": "Disqualification of 7th ward member V.Sathanur village panchayat, Vikravandi Panchayat Union, Villupuram district under the Tamil Nadu panchayats act, 1994.",
+        "department": "Rural Development and Panchayat Raj Department",
+        "url": "https://www.stationeryprinting.tn.gov.in/extraordinary/2026/522_Ex_II_2_2026.pdf",
+        "wayback_url": null,
+        "http_status": 200
+      },
+      {
+        "issue_no": 525,
+        "issue_date": "2026-12-10",
+        "gazette_number": "Part II - Section 1",
+        "subject": "ANIMAL HUSBANDRY, DAIRYING, FISHERIES AND FISHERMEN WELFARE DEPARTMENT--Amendment to Notifications--Notification \u2013 I -- Amendment to Notifications--Notification \u2013 II -- Amendment to Notifications--Erratum to Notification",
+        "department": "Animal Husbandry, Dairying and  Fisheries Department",
+        "url": "https://www.stationeryprinting.tn.gov.in/extraordinary/2026/525_Ex_II_1_2026.pdf",
+        "wayback_url": null,
+        "http_status": 200
+      },
+      {
+        "issue_no": 519,
         "issue_date": "2026-12-04",
         "gazette_number": "Part VI - Section 1",
-        "subject": "THE COMMISSIONER OF LAND ADMINISTRATION AND THE DISTRICT COLLECTOR--Land Acquisition in Tirunelveli District--FORM VI--Declaration",
+        "subject": "THE COMMISSIONER OF LAND ADMINISTRATION, CHEPAUK, CHENNAI-600 005.--Acquisition of Lands--Form-C--Notice under section 3(1) of Tamil Nadu Acquisition of land for Industrial Purposes Act, 1997.",
         "department": "Other Departments",
-        "url": "https://www.stationeryprinting.tn.gov.in/extraordinary/2026/514_Ex_VI_1_2026.pdf",
-        "wayback_url": null,
-        "http_status": 200
-      },
-      {
-        "issue_no": 513,
-        "issue_date": "2026-12-03",
-        "gazette_number": "Part III-Section 1(a)",
-        "subject": "Amendments to the Tamil Nadu Combined Development and Building Rules, 2019",
-        "department": "Housing and Urban Development  Department",
-        "url": "https://www.stationeryprinting.tn.gov.in/extraordinary/2026/513_Ex_III_1a_2026.pdf",
-        "wayback_url": null,
-        "http_status": 200
-      },
-      {
-        "issue_no": 508,
-        "issue_date": "2026-11-30",
-        "gazette_number": "Part III-Section 1(a)",
-        "subject": "Amendments to the Tamil Nadu Goods and Services Tax Rules, 2017",
-        "department": "Commercial Taxes and Registration Department",
-        "url": "https://www.stationeryprinting.tn.gov.in/extraordinary/2026/508_Ex_III_1a_2026.pdf",
+        "url": "https://www.stationeryprinting.tn.gov.in/extraordinary/2026/519_Ex_VI_1_2026.pdf",
         "wayback_url": null,
         "http_status": 200
       }
