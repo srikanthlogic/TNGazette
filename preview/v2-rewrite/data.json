@@ -1,0 +1,638 @@
+{
+  "generated_at": "2026-12-12T12:15:07.680844+00:00",
+  "repo": "srikanthlogic/TNGazette",
+  "branch": "v2-rewrite",
+  "stats": {
+    "extraordinary": {
+      "total": 12162,
+      "live": 11728,
+      "dead404": 434,
+      "unchecked": 0,
+      "other": 0,
+      "wayback": 9046,
+      "reachable": 12039,
+      "distinct_urls": 8299,
+      "last_checked": "2026-12-09T17:43:26.097046"
+    },
+    "gazettes": {
+      "total": 8182,
+      "live": 8112,
+      "dead404": 66,
+      "unchecked": 0,
+      "other": 4,
+      "wayback": 6469,
+      "reachable": 8140,
+      "distinct_urls": 8146,
+      "last_checked": "2026-12-09T17:52:02.619588"
+    },
+    "gazette_issues_total": 932,
+    "extraordinary_by_year": [
+      {
+        "year": 2008,
+        "total": 45,
+        "live": 45,
+        "dead404": 0,
+        "unchecked": 0,
+        "other": 0,
+        "wayback": 45,
+        "reachable": 45
+      },
+      {
+        "year": 2009,
+        "total": 493,
+        "live": 493,
+        "dead404": 0,
+        "unchecked": 0,
+        "other": 0,
+        "wayback": 471,
+        "reachable": 493
+      },
+      {
+        "year": 2010,
+        "total": 638,
+        "live": 634,
+        "dead404": 4,
+        "unchecked": 0,
+        "other": 0,
+        "wayback": 579,
+        "reachable": 634
+      },
+      {
+        "year": 2011,
+        "total": 799,
+        "live": 783,
+        "dead404": 16,
+        "unchecked": 0,
+        "other": 0,
+        "wayback": 726,
+        "reachable": 783
+      },
+      {
+        "year": 2012,
+        "total": 687,
+        "live": 684,
+        "dead404": 3,
+        "unchecked": 0,
+        "other": 0,
+        "wayback": 614,
+        "reachable": 687
+      },
+      {
+        "year": 2013,
+        "total": 665,
+        "live": 659,
+        "dead404": 6,
+        "unchecked": 0,
+        "other": 0,
+        "wayback": 630,
+        "reachable": 660
+      },
+      {
+        "year": 2014,
+        "total": 471,
+        "live": 407,
+        "dead404": 64,
+        "unchecked": 0,
+        "other": 0,
+        "wayback": 456,
+        "reachable": 468
+      },
+      {
+        "year": 2015,
+        "total": 312,
+        "live": 141,
+        "dead404": 171,
+        "unchecked": 0,
+        "other": 0,
+        "wayback": 310,
+        "reachable": 312
+      },
+      {
+        "year": 2016,
+        "total": 448,
+        "live": 425,
+        "dead404": 23,
+        "unchecked": 0,
+        "other": 0,
+        "wayback": 424,
+        "reachable": 446
+      },
+      {
+        "year": 2017,
+        "total": 778,
+        "live": 764,
+        "dead404": 14,
+        "unchecked": 0,
+        "other": 0,
+        "wayback": 729,
+        "reachable": 768
+      },
+      {
+        "year": 2018,
+        "total": 767,
+        "live": 757,
+        "dead404": 10,
+        "unchecked": 0,
+        "other": 0,
+        "wayback": 705,
+        "reachable": 762
+      },
+      {
+        "year": 2019,
+        "total": 705,
+        "live": 677,
+        "dead404": 28,
+        "unchecked": 0,
+        "other": 0,
+        "wayback": 665,
+        "reachable": 696
+      },
+      {
+        "year": 2020,
+        "total": 901,
+        "live": 879,
+        "dead404": 22,
+        "unchecked": 0,
+        "other": 0,
+        "wayback": 847,
+        "reachable": 893
+      },
+      {
+        "year": 2021,
+        "total": 836,
+        "live": 819,
+        "dead404": 17,
+        "unchecked": 0,
+        "other": 0,
+        "wayback": 786,
+        "reachable": 831
+      },
+      {
+        "year": 2022,
+        "total": 1031,
+        "live": 1006,
+        "dead404": 25,
+        "unchecked": 0,
+        "other": 0,
+        "wayback": 958,
+        "reachable": 1006
+      },
+      {
+        "year": 2023,
+        "total": 689,
+        "live": 659,
+        "dead404": 30,
+        "unchecked": 0,
+        "other": 0,
+        "wayback": 101,
+        "reachable": 659
+      },
+      {
+        "year": 2024,
+        "total": 506,
+        "live": 505,
+        "dead404": 1,
+        "unchecked": 0,
+        "other": 0,
+        "wayback": 0,
+        "reachable": 505
+      },
+      {
+        "year": 2025,
+        "total": 878,
+        "live": 878,
+        "dead404": 0,
+        "unchecked": 0,
+        "other": 0,
+        "wayback": 0,
+        "reachable": 878
+      },
+      {
+        "year": 2026,
+        "total": 513,
+        "live": 513,
+        "dead404": 0,
+        "unchecked": 0,
+        "other": 0,
+        "wayback": 0,
+        "reachable": 513
+      }
+    ],
+    "gazettes_by_year": [
+      {
+        "year": 2008,
+        "total": 124,
+        "live": 123,
+        "dead404": 1,
+        "unchecked": 0,
+        "other": 0,
+        "wayback": 123,
+        "reachable": 123
+      },
+      {
+        "year": 2009,
+        "total": 500,
+        "live": 493,
+        "dead404": 7,
+        "unchecked": 0,
+        "other": 0,
+        "wayback": 500,
+        "reachable": 500
+      },
+      {
+        "year": 2010,
+        "total": 473,
+        "live": 457,
+        "dead404": 14,
+        "unchecked": 0,
+        "other": 2,
+        "wayback": 462,
+        "reachable": 462
+      },
+      {
+        "year": 2011,
+        "total": 422,
+        "live": 415,
+        "dead404": 6,
+        "unchecked": 0,
+        "other": 1,
+        "wayback": 415,
+        "reachable": 415
+      },
+      {
+        "year": 2012,
+        "total": 437,
+        "live": 429,
+        "dead404": 8,
+        "unchecked": 0,
+        "other": 0,
+        "wayback": 424,
+        "reachable": 430
+      },
+      {
+        "year": 2013,
+        "total": 428,
+        "live": 422,
+        "dead404": 5,
+        "unchecked": 0,
+        "other": 1,
+        "wayback": 422,
+        "reachable": 422
+      },
+      {
+        "year": 2014,
+        "total": 427,
+        "live": 425,
+        "dead404": 2,
+        "unchecked": 0,
+        "other": 0,
+        "wayback": 425,
+        "reachable": 425
+      },
+      {
+        "year": 2015,
+        "total": 440,
+        "live": 438,
+        "dead404": 2,
+        "unchecked": 0,
+        "other": 0,
+        "wayback": 439,
+        "reachable": 439
+      },
+      {
+        "year": 2016,
+        "total": 436,
+        "live": 430,
+        "dead404": 6,
+        "unchecked": 0,
+        "other": 0,
+        "wayback": 436,
+        "reachable": 436
+      },
+      {
+        "year": 2017,
+        "total": 508,
+        "live": 503,
+        "dead404": 5,
+        "unchecked": 0,
+        "other": 0,
+        "wayback": 508,
+        "reachable": 508
+      },
+      {
+        "year": 2018,
+        "total": 509,
+        "live": 508,
+        "dead404": 1,
+        "unchecked": 0,
+        "other": 0,
+        "wayback": 509,
+        "reachable": 509
+      },
+      {
+        "year": 2019,
+        "total": 453,
+        "live": 451,
+        "dead404": 2,
+        "unchecked": 0,
+        "other": 0,
+        "wayback": 453,
+        "reachable": 453
+      },
+      {
+        "year": 2020,
+        "total": 380,
+        "live": 380,
+        "dead404": 0,
+        "unchecked": 0,
+        "other": 0,
+        "wayback": 380,
+        "reachable": 380
+      },
+      {
+        "year": 2021,
+        "total": 424,
+        "live": 424,
+        "dead404": 0,
+        "unchecked": 0,
+        "other": 0,
+        "wayback": 424,
+        "reachable": 424
+      },
+      {
+        "year": 2022,
+        "total": 459,
+        "live": 459,
+        "dead404": 0,
+        "unchecked": 0,
+        "other": 0,
+        "wayback": 459,
+        "reachable": 459
+      },
+      {
+        "year": 2023,
+        "total": 473,
+        "live": 466,
+        "dead404": 7,
+        "unchecked": 0,
+        "other": 0,
+        "wayback": 90,
+        "reachable": 466
+      },
+      {
+        "year": 2024,
+        "total": 420,
+        "live": 420,
+        "dead404": 0,
+        "unchecked": 0,
+        "other": 0,
+        "wayback": 0,
+        "reachable": 420
+      },
+      {
+        "year": 2025,
+        "total": 464,
+        "live": 464,
+        "dead404": 0,
+        "unchecked": 0,
+        "other": 0,
+        "wayback": 0,
+        "reachable": 464
+      },
+      {
+        "year": 2026,
+        "total": 405,
+        "live": 405,
+        "dead404": 0,
+        "unchecked": 0,
+        "other": 0,
+        "wayback": 0,
+        "reachable": 405
+      }
+    ],
+    "years": [
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ]
+  },
+  "activity": {
+    "commits_by_month": [
+      {
+        "month": "2025-12",
+        "commits": 0
+      },
+      {
+        "month": "2026-01",
+        "commits": 0
+      },
+      {
+        "month": "2026-02",
+        "commits": 0
+      },
+      {
+        "month": "2026-03",
+        "commits": 0
+      },
+      {
+        "month": "2026-04",
+        "commits": 0
+      },
+      {
+        "month": "2026-05",
+        "commits": 1
+      },
+      {
+        "month": "2026-06",
+        "commits": 0
+      },
+      {
+        "month": "2026-07",
+        "commits": 0
+      },
+      {
+        "month": "2026-08",
+        "commits": 0
+      },
+      {
+        "month": "2026-09",
+        "commits": 0
+      },
+      {
+        "month": "2026-10",
+        "commits": 0
+      },
+      {
+        "month": "2026-11",
+        "commits": 0
+      }
+    ],
+    "recent_commits": [
+      {
+        "date": "2026-12-12",
+        "author": "srikanthlogic",
+        "subject": "Stabilize v2 scraper and add GitHub Pages dashboard with branch previews",
+        "sha": "f31e9bb"
+      },
+      {
+        "date": "2026-12-09",
+        "author": "srikanthlogic",
+        "subject": "Update scraper for 2026 site redesign and backfill 2008-2026",
+        "sha": "f6eb575"
+      },
+      {
+        "date": "2026-05-19",
+        "author": "srikanthlogic",
+        "subject": "v2: Complete rewrite with SQLite DB, URL pattern engine, 404 checker",
+        "sha": "1152b95"
+      },
+      {
+        "date": "2023-10-29",
+        "author": "Srikanth L",
+        "subject": "Merge pull request #11 from DigitalIndiaArchiver/2023OctRun",
+        "sha": "6a380c5"
+      },
+      {
+        "date": "2023-10-29",
+        "author": "Srikanth",
+        "subject": "Run Archiver",
+        "sha": "9b8d5b8"
+      },
+      {
+        "date": "2023-10-29",
+        "author": "Srikanth L",
+        "subject": "Merge pull request #10 from DigitalIndiaArchiver/gh-actions-update-1698548014",
+        "sha": "fd05976"
+      },
+      {
+        "date": "2023-10-29",
+        "author": "github-actions[bot]",
+        "subject": "Update GitHub Action Versions",
+        "sha": "873180b"
+      },
+      {
+        "date": "2023-06-08",
+        "author": "Srikanth L",
+        "subject": "Merge pull request #9 from DigitalIndiaArchiver/dependabot/pip/requests-2.31.0",
+        "sha": "0eda28a"
+      },
+      {
+        "date": "2023-06-07",
+        "author": "dependabot[bot]",
+        "subject": "Bump requests from 2.26.0 to 2.31.0",
+        "sha": "d791c6f"
+      },
+      {
+        "date": "2023-05-15",
+        "author": "Srikanth L",
+        "subject": "Update main.yml",
+        "sha": "666dd2a"
+      },
+      {
+        "date": "2023-05-15",
+        "author": "Srikanth L",
+        "subject": "Update workflow_updater.yml",
+        "sha": "e4fbd68"
+      },
+      {
+        "date": "2023-05-15",
+        "author": "Srikanth L",
+        "subject": "Update main.yml",
+        "sha": "5237324"
+      }
+    ],
+    "contributors": {
+      "Srikanth L": 22,
+      "srikanthlogic": 8,
+      "Srikanth": 4,
+      "github-actions[bot]": 4,
+      "dependabot[bot]": 1
+    }
+  },
+  "runs": [],
+  "artifacts": [
+    {
+      "file": "tngazette.db",
+      "size_bytes": 21491712,
+      "size": "20.5 MB",
+      "sha256": "b6a5e1a787738827640424e6ae9bb1558a7946ef76ca847e3632509113310650",
+      "modified_in_git": "2026-12-09",
+      "url": "artifacts/tngazette.db",
+      "kind": "SQLite DB"
+    },
+    {
+      "file": "ExtraOrdinaryGazattes.csv",
+      "size_bytes": 7001594,
+      "size": "6.7 MB",
+      "sha256": "c72fcf6b127ef3a53da7aed603509d47be55f486b77f856e601e3ccf723b2075",
+      "modified_in_git": "2026-12-12",
+      "url": "artifacts/ExtraOrdinaryGazattes.csv",
+      "kind": "CSV export"
+    },
+    {
+      "file": "Gazattes.csv",
+      "size_bytes": 4895359,
+      "size": "4.7 MB",
+      "sha256": "9401c93d70c85ab76c94b6e639335f2abd56abaef6618b1cf87ae8eaa9117d52",
+      "modified_in_git": "2026-12-12",
+      "url": "artifacts/Gazattes.csv",
+      "kind": "CSV export"
+    },
+    {
+      "file": "GazatteIssues.csv",
+      "size_bytes": 867453,
+      "size": "847.1 KB",
+      "sha256": "83100b08518e7e62f9d025a91abbe4aa026cca5259aabad89ef6e908ba90ecfb",
+      "modified_in_git": "2026-12-12",
+      "url": "artifacts/GazatteIssues.csv",
+      "kind": "CSV export"
+    },
+    {
+      "file": "ExtraOrdinaryGazattes_2023.csv",
+      "size_bytes": 140753,
+      "size": "137.5 KB",
+      "sha256": "18aaa23755d343f4a478077e6209421971c69ff86975bcb80dd965206c4af083",
+      "modified_in_git": "2023-10-29",
+      "url": "artifacts/ExtraOrdinaryGazattes_2023.csv",
+      "kind": "CSV export"
+    },
+    {
+      "file": "Gazattes_2023.csv",
+      "size_bytes": 171495,
+      "size": "167.5 KB",
+      "sha256": "2172ff4d3e6563bdeb48f9fc736016a3daffafacb3a81b4fa7f553412dac3e4f",
+      "modified_in_git": "2023-10-29",
+      "url": "artifacts/Gazattes_2023.csv",
+      "kind": "CSV export"
+    },
+    {
+      "file": "GazatteIssues_2023.csv",
+      "size_bytes": 39589,
+      "size": "38.7 KB",
+      "sha256": "89cf864d919d5ecad346ba6e55d9132f4492ca7a1c8a6d4c22598ead4a28d24c",
+      "modified_in_git": "2023-10-29",
+      "url": "artifacts/GazatteIssues_2023.csv",
+      "kind": "CSV export"
+    }
+  ],
+  "source_site": {
+    "online": true,
+    "detail": "HTTP 200 at build time"
+  }
+}
