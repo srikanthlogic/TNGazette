@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T14:31:32.942110+00:00",
+  "generated_at": "2026-12-12T15:58:48.056166+00:00",
   "repo": "srikanthlogic/TNGazette",
   "branch": "main",
   "stats": {
@@ -487,6 +487,36 @@
       {
         "date": "2026-12-12",
         "author": "TNGazette Bot",
+        "subject": "site: prominent hero search + year filter + ?q= deep links",
+        "sha": "3ad5e72"
+      },
+      {
+        "date": "2026-12-12",
+        "author": "TNGazette Bot",
+        "subject": "video: animate real typing into the actual search input (both cuts)",
+        "sha": "a1c5724"
+      },
+      {
+        "date": "2026-12-12",
+        "author": "TNGazette Bot",
+        "subject": "video: replace mocked search bar with real site search UI captures",
+        "sha": "681d4c5"
+      },
+      {
+        "date": "2026-12-12",
+        "author": "TNGazette Bot",
+        "subject": "docs: add Tamil launch film (70s) alongside English version",
+        "sha": "3cdc5d2"
+      },
+      {
+        "date": "2026-12-12",
+        "author": "TNGazette Bot",
+        "subject": "docs: launch film in README, refresh data table, add AGENTS.md",
+        "sha": "781ac67"
+      },
+      {
+        "date": "2026-12-12",
+        "author": "TNGazette Bot",
         "subject": "archive: resumable Wayback archiver for 2023-2026 PDFs + weekly step",
         "sha": "8241d42"
       },
@@ -525,41 +555,11 @@
         "author": "TNGazette Bot",
         "subject": "site: end-user landing page at root, repo dashboard moves to /dashboard.html",
         "sha": "44380ac"
-      },
-      {
-        "date": "2026-12-12",
-        "author": "TNGazette Bot",
-        "subject": "ci: replace broken datasette publish-now deploy with inspect/serve check",
-        "sha": "34cef62"
-      },
-      {
-        "date": "2026-12-12",
-        "author": "TNGazette Bot",
-        "subject": "pages: emit .nojekyll so branch-based Pages serves the site as-is",
-        "sha": "9cf66b1"
-      },
-      {
-        "date": "2026-12-12",
-        "author": "TNGazette Bot",
-        "subject": "pages: absolutize site dir in publish script (relative _site broke after cd)",
-        "sha": "f633e5e"
-      },
-      {
-        "date": "2026-12-12",
-        "author": "srikanthlogic",
-        "subject": "Stabilize v2 scraper and add GitHub Pages dashboard with branch previews",
-        "sha": "f31e9bb"
-      },
-      {
-        "date": "2026-12-09",
-        "author": "srikanthlogic",
-        "subject": "Update scraper for 2026 site redesign and backfill 2008-2026",
-        "sha": "f6eb575"
       }
     ],
     "contributors": {
       "Srikanth L": 22,
-      "TNGazette Bot": 10,
+      "TNGazette Bot": 15,
       "srikanthlogic": 8,
       "Srikanth": 4,
       "github-actions[bot]": 4,
@@ -567,6 +567,28 @@
     }
   },
   "runs": [
+    {
+      "name": "Deploy GitHub Pages",
+      "status": "in_progress",
+      "conclusion": null,
+      "event": "push",
+      "branch": "main",
+      "created_at": "2026-12-12T15:58:28Z",
+      "duration_min": 0.1,
+      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/48994629016",
+      "run_number": 8
+    },
+    {
+      "name": "pages build and deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "dynamic",
+      "branch": "gh-pages",
+      "created_at": "2026-12-12T14:31:37Z",
+      "duration_min": 0.7,
+      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/48985931798",
+      "run_number": 10
+    },
     {
       "name": "Datasette check",
       "status": "completed",
@@ -580,12 +602,12 @@
     },
     {
       "name": "Deploy GitHub Pages",
-      "status": "in_progress",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "success",
       "event": "push",
       "branch": "main",
       "created_at": "2026-12-12T14:31:12Z",
-      "duration_min": 0.1,
+      "duration_min": 0.4,
       "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/48985890831",
       "run_number": 7
     },
