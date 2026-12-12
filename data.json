@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T12:15:07.680844+00:00",
+  "generated_at": "2026-12-12T12:16:22.469710+00:00",
   "repo": "srikanthlogic/TNGazette",
   "branch": "v2-rewrite",
   "stats": {
@@ -486,6 +486,18 @@
     "recent_commits": [
       {
         "date": "2026-12-12",
+        "author": "TNGazette Bot",
+        "subject": "pages: emit .nojekyll so branch-based Pages serves the site as-is",
+        "sha": "9cf66b1"
+      },
+      {
+        "date": "2026-12-12",
+        "author": "TNGazette Bot",
+        "subject": "pages: absolutize site dir in publish script (relative _site broke after cd)",
+        "sha": "f633e5e"
+      },
+      {
+        "date": "2026-12-12",
         "author": "srikanthlogic",
         "subject": "Stabilize v2 scraper and add GitHub Pages dashboard with branch previews",
         "sha": "f31e9bb"
@@ -543,18 +555,6 @@
         "author": "Srikanth L",
         "subject": "Update main.yml",
         "sha": "666dd2a"
-      },
-      {
-        "date": "2023-05-15",
-        "author": "Srikanth L",
-        "subject": "Update workflow_updater.yml",
-        "sha": "e4fbd68"
-      },
-      {
-        "date": "2023-05-15",
-        "author": "Srikanth L",
-        "subject": "Update main.yml",
-        "sha": "5237324"
       }
     ],
     "contributors": {
@@ -562,6 +562,7 @@
       "srikanthlogic": 8,
       "Srikanth": 4,
       "github-actions[bot]": 4,
+      "TNGazette Bot": 2,
       "dependabot[bot]": 1
     }
   },
