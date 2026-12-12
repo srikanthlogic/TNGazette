@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T15:58:48.056166+00:00",
+  "generated_at": "2026-12-12T16:22:31.647120+00:00",
   "repo": "srikanthlogic/TNGazette",
   "branch": "main",
   "stats": {
@@ -487,6 +487,12 @@
       {
         "date": "2026-12-12",
         "author": "TNGazette Bot",
+        "subject": "site: bilingual EN/TA landing + AEO discovery files (llms.txt, robots, sitemap, security.txt, JSON-LD)",
+        "sha": "aff84be"
+      },
+      {
+        "date": "2026-12-12",
+        "author": "TNGazette Bot",
         "subject": "site: prominent hero search + year filter + ?q= deep links",
         "sha": "3ad5e72"
       },
@@ -549,17 +555,11 @@
         "author": "TNGazette Bot",
         "subject": "Auto-refresh: 2026-12-12",
         "sha": "19228d2"
-      },
-      {
-        "date": "2026-12-12",
-        "author": "TNGazette Bot",
-        "subject": "site: end-user landing page at root, repo dashboard moves to /dashboard.html",
-        "sha": "44380ac"
       }
     ],
     "contributors": {
       "Srikanth L": 22,
-      "TNGazette Bot": 15,
+      "TNGazette Bot": 16,
       "srikanthlogic": 8,
       "Srikanth": 4,
       "github-actions[bot]": 4,
@@ -573,8 +573,30 @@
       "conclusion": null,
       "event": "push",
       "branch": "main",
-      "created_at": "2026-12-12T15:58:28Z",
+      "created_at": "2026-12-12T16:22:11Z",
       "duration_min": 0.1,
+      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/48997090909",
+      "run_number": 9
+    },
+    {
+      "name": "pages build and deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "dynamic",
+      "branch": "gh-pages",
+      "created_at": "2026-12-12T15:58:51Z",
+      "duration_min": 0.5,
+      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/48994665148",
+      "run_number": 11
+    },
+    {
+      "name": "Deploy GitHub Pages",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "push",
+      "branch": "main",
+      "created_at": "2026-12-12T15:58:28Z",
+      "duration_min": 0.4,
       "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/48994629016",
       "run_number": 8
     },
@@ -970,5 +992,9 @@
       }
     ]
   },
-  "dashboard_url": "dashboard.html"
+  "dashboard_url": "dashboard.html",
+  "languages": [
+    "en",
+    "ta"
+  ]
 }
