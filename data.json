@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T16:22:31.647120+00:00",
+  "generated_at": "2026-12-12T16:39:04.001240+00:00",
   "repo": "srikanthlogic/TNGazette",
   "branch": "main",
   "stats": {
@@ -487,6 +487,18 @@
       {
         "date": "2026-12-12",
         "author": "TNGazette Bot",
+        "subject": "search: Tamil query expansion via EN-equivalent dictionary (OR per token, substring stems)",
+        "sha": "5384b42"
+      },
+      {
+        "date": "2026-12-12",
+        "author": "TNGazette Bot",
+        "subject": "video(ta): use Tamil site captures (hero, search, browse) in Tamil film",
+        "sha": "abc99c2"
+      },
+      {
+        "date": "2026-12-12",
+        "author": "TNGazette Bot",
         "subject": "site: bilingual EN/TA landing + AEO discovery files (llms.txt, robots, sitemap, security.txt, JSON-LD)",
         "sha": "aff84be"
       },
@@ -543,23 +555,11 @@
         "author": "TNGazette Bot",
         "subject": "site: clarify hero stats units (entries vs distinct PDFs vs Wayback-backed entries)",
         "sha": "f680f77"
-      },
-      {
-        "date": "2026-12-12",
-        "author": "TNGazette Bot",
-        "subject": "site: accessibility + responsive fixes from audit",
-        "sha": "67d1ef0"
-      },
-      {
-        "date": "2026-12-12",
-        "author": "TNGazette Bot",
-        "subject": "Auto-refresh: 2026-12-12",
-        "sha": "19228d2"
       }
     ],
     "contributors": {
       "Srikanth L": 22,
-      "TNGazette Bot": 16,
+      "TNGazette Bot": 18,
       "srikanthlogic": 8,
       "Srikanth": 4,
       "github-actions[bot]": 4,
@@ -573,8 +573,30 @@
       "conclusion": null,
       "event": "push",
       "branch": "main",
-      "created_at": "2026-12-12T16:22:11Z",
+      "created_at": "2026-12-12T16:38:34Z",
       "duration_min": 0.1,
+      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/48998783881",
+      "run_number": 10
+    },
+    {
+      "name": "pages build and deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "dynamic",
+      "branch": "gh-pages",
+      "created_at": "2026-12-12T16:22:35Z",
+      "duration_min": 0.4,
+      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/48997131533",
+      "run_number": 12
+    },
+    {
+      "name": "Deploy GitHub Pages",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "push",
+      "branch": "main",
+      "created_at": "2026-12-12T16:22:11Z",
+      "duration_min": 0.4,
       "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/48997090909",
       "run_number": 9
     },
