@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T07:55:47.057408+00:00",
+  "generated_at": "2026-12-13T07:58:20.794287+00:00",
   "repo": "srikanthlogic/TNGazette",
   "branch": "main",
   "stats": {
@@ -460,7 +460,7 @@
       },
       {
         "month": "2026-06",
-        "commits": 0
+        "commits": 30
       },
       {
         "month": "2026-07",
@@ -468,27 +468,63 @@
       },
       {
         "month": "2026-08",
-        "commits": 0
+        "commits": 3
       },
       {
         "month": "2026-09",
-        "commits": 0
+        "commits": 64
       },
       {
         "month": "2026-10",
-        "commits": 0
+        "commits": 139
       },
       {
         "month": "2026-11",
-        "commits": 0
+        "commits": 2
       }
     ],
     "recent_commits": [
       {
         "date": "2026-12-13",
         "author": "TNGazette Bot",
+        "subject": "Merge upstream/main into downstream main (sync after PR #37)",
+        "sha": "50ed6b6a"
+      },
+      {
+        "date": "2026-12-13",
+        "author": "Srikanth L",
+        "subject": "Merge pull request #37 from DigitalIndiaArchiver/feat/goal-prompt-builder",
+        "sha": "1d2f0538"
+      },
+      {
+        "date": "2026-12-13",
+        "author": "TNGazette Bot",
         "subject": "test: skip DB-content tests on CSV-imported datasets",
         "sha": "7e1b7a2e"
+      },
+      {
+        "date": "2026-12-13",
+        "author": "TNGazette Bot",
+        "subject": "test(e2e): skip catalog-scope check when dataset lacks fixture PDFs",
+        "sha": "4c324797"
+      },
+      {
+        "date": "2026-12-13",
+        "author": "TNGazette Bot",
+        "subject": "data: backfill wayback_url from CDX (upstream CSVs, surgical)",
+        "sha": "9edb2657"
+      },
+      {
+        "date": "2026-12-13",
+        "author": "TNGazette Bot",
+        "subject": "feat(go): G.O. index from gazette notifications + search page",
+        "sha": "19dce7a9"
+      },
+      {
+        "date": "2026-12-13",
+        "author": "TNGazette Bot",
+        "subject": "eval+fix(goal): df-filtered keyword scope, CDX + secondary-source lanes",
+        "sha": "9ec27531"
       },
       {
         "date": "2026-12-13",
@@ -518,63 +554,61 @@
         "date": "2026-12-13",
         "author": "TNGazette Bot",
         "subject": "feat(embeddings): all issuers exposed + explorer",
-        "sha": "193cea2e"
-      },
-      {
-        "date": "2026-12-13",
-        "author": "TNGazette Bot",
-        "subject": "eval+fix(goal): builder eval harness, OR-scope recall fix, ranked truncation",
-        "sha": "7332ddaa"
-      },
-      {
-        "date": "2026-12-13",
-        "author": "TNGazette Bot",
-        "subject": "feat(goal): metadata-first funnel + ranked truncation (prompt v3)",
-        "sha": "afdc4684"
-      },
-      {
-        "date": "2026-12-13",
-        "author": "TNGazette Bot",
-        "subject": "feat(goal): harness/chat/generic prompt targets",
-        "sha": "f1549a67"
-      },
-      {
-        "date": "2026-12-13",
-        "author": "TNGazette Bot",
-        "subject": "feat(ux): drawers, tooltip popovers, and collapsed sections",
-        "sha": "f0e06002"
-      },
-      {
-        "date": "2026-12-13",
-        "author": "TNGazette Bot",
-        "subject": "fix(responsive): mobile audit fixes across site pages",
-        "sha": "596195bb"
-      },
-      {
-        "date": "2026-12-13",
-        "author": "TNGazette Bot",
-        "subject": "style(goal): redesign with frontend-design skill",
-        "sha": "6bdb5ea9"
+        "sha": "982445c6"
       }
     ],
     "contributors": {
-      "TNGazette Bot": 39,
-      "Srikanth L": 22,
-      "srikanthlogic": 8,
+      "srikanthlogic": 197,
+      "TNGazette Bot": 79,
+      "Srikanth L": 54,
+      "github-actions[bot]": 14,
+      "Sisyphus": 12,
       "Srikanth": 4,
-      "github-actions[bot]": 4,
       "dependabot[bot]": 1
     }
   },
   "runs": [
+    {
+      "name": "Datasette check",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "push",
+      "branch": "main",
+      "created_at": "2026-12-13T07:57:31Z",
+      "duration_min": 0.7,
+      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/49084482450",
+      "run_number": 7
+    },
     {
       "name": "Deploy GitHub Pages",
       "status": "in_progress",
       "conclusion": null,
       "event": "push",
       "branch": "main",
-      "created_at": "2026-12-13T07:55:09Z",
+      "created_at": "2026-12-13T07:57:31Z",
       "duration_min": 0.1,
+      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/49084482423",
+      "run_number": 22
+    },
+    {
+      "name": "pages build and deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "dynamic",
+      "branch": "gh-pages",
+      "created_at": "2026-12-13T07:55:52Z",
+      "duration_min": 0.5,
+      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/49084346316",
+      "run_number": 26
+    },
+    {
+      "name": "Deploy GitHub Pages",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "push",
+      "branch": "main",
+      "created_at": "2026-12-13T07:55:09Z",
+      "duration_min": 0.8,
       "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/49084285074",
       "run_number": 21
     },
@@ -863,39 +897,6 @@
       "duration_min": 0.7,
       "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/48999186157",
       "run_number": 14
-    },
-    {
-      "name": "Deploy GitHub Pages",
-      "status": "completed",
-      "conclusion": "success",
-      "event": "push",
-      "branch": "main",
-      "created_at": "2026-12-12T16:42:01Z",
-      "duration_min": 0.4,
-      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/48999145994",
-      "run_number": 11
-    },
-    {
-      "name": "pages build and deployment",
-      "status": "completed",
-      "conclusion": "success",
-      "event": "dynamic",
-      "branch": "gh-pages",
-      "created_at": "2026-12-12T16:39:06Z",
-      "duration_min": 0.5,
-      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/48998837958",
-      "run_number": 13
-    },
-    {
-      "name": "Deploy GitHub Pages",
-      "status": "completed",
-      "conclusion": "success",
-      "event": "push",
-      "branch": "main",
-      "created_at": "2026-12-12T16:38:34Z",
-      "duration_min": 0.6,
-      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/48998783881",
-      "run_number": 10
     }
   ],
   "artifacts": [
@@ -1066,7 +1067,7 @@
   ],
   "catalog": {
     "schema_version": 1,
-    "generated_at": "2026-12-13T07:55:46.133134+00:00",
+    "generated_at": "2026-12-13T07:58:19.660621+00:00",
     "db_sha256": "31d4ada252f7bb84e94552a0544d5c9175454462fe445f3ab9bf507bd3feb156",
     "totals": {
       "entries": 20348,
@@ -1297,7 +1298,7 @@
   },
   "go_index": {
     "schema_version": 1,
-    "generated_at": "2026-12-13T07:55:46.841654+00:00",
+    "generated_at": "2026-12-13T07:58:20.515116+00:00",
     "db_sha256": "31d4ada252f7bb84e94552a0544d5c9175454462fe445f3ab9bf507bd3feb156",
     "totals": {
       "go_entries": 7031,

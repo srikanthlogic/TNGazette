@@ -2,7 +2,7 @@
   "bytes": 5327144,
   "db_sha256": "31d4ada252f7bb84e94552a0544d5c9175454462fe445f3ab9bf507bd3feb156",
   "file": "go/index.json",
-  "generated_at": "2026-12-13T07:55:46.841654+00:00",
+  "generated_at": "2026-12-13T07:58:20.515116+00:00",
   "notes": "G.O.s published in the gazette, parsed from notification references. Not a complete tn.gov.in G.O. archive. Always verify in the linked PDF.",
   "schema_version": 1,
   "sha256": "c28b36a9878ea1c00c43e932c44021e4a2ca1f07226bec5725320a346461a9a1",
