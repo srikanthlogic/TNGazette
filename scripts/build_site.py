@@ -48,6 +48,8 @@ WORKFLOWS = [
      "Rebuilds this dashboard from the DB, git history and run status."),
     ("Datasette check", "datasette.yml", "Push to main (data/)",
      "Validates the DB loads/serves in Datasette (`datasette serve data/tngazette.db` locally)."),
+    ("Weekly Extract", "main.yml", "Sundays 00:00 UTC + push to main (scraper paths)",
+     "Org pipeline: scrape ordinary/extraordinary CSVs, rebuild stats, archive new PDFs."),
 ]
 
 
@@ -564,8 +566,13 @@ def render_landing(stats, landing, artifacts, repo, branch, now, lang="en"):
     for a in artifacts:
         if a["file"] not in dl_desc:
             continue
+        # The Tamil page lives at /ta/, one directory deeper: root-relative
+        # artifact URLs must gain a ../ prefix or they resolve under /ta/.
+        dl_url = a["url"]
+        if lang == "ta" and dl_url.startswith("artifacts/"):
+            dl_url = "../" + dl_url
         dl_cards.append(
-            f'<div class="dlcard"><div class="fn"><a href="{esc(a["url"])}">{esc(a["file"])}</a></div>'
+            f'<div class="dlcard"><div class="fn"><a href="{esc(dl_url)}">{esc(a["file"])}</a></div>'
             f'<p class="small">{esc(a["size"])} · {esc(dl_desc[a["file"]])}</p></div>')
     downloads_html = f'<div class="dlgrid">{"".join(dl_cards)}</div>'
 
@@ -694,9 +701,28 @@ Sitemap: {site}sitemap.xml
 """, encoding="utf-8")
 
     lastmod = now.strftime("%Y-%m-%d")
+    # Every public page this deployment serves: the generated pages plus
+    # the merged org-docs pages (data/archives/overview/years) and the
+    # weekly/daily indexes and their dated pages. Discovered from docs/
+    # because copy_org_docs() runs after the SEO files are written.
+    locs = ["", "ta/", "dashboard.html", "goal.html", "about.html", "go.html",
+            "data.html", "archives.html", "overview.html", "years.html",
+            "weekly/", "daily/"]
+    seen = set(locs)
+    for sub in ("weekly", "daily"):
+        docs_sub = ROOT / "docs" / sub
+        if not docs_sub.exists():
+            continue
+        for p in sorted(docs_sub.glob("*.html")):
+            if p.name == "index.html":
+                continue  # already listed as weekly/ / daily/
+            loc = f"{sub}/{p.name}"
+            if loc not in seen:
+                seen.add(loc)
+                locs.append(loc)
     urls = "".join(
-        f"  <url><loc>{site}{loc}</loc><lastmod>{lastmod}</lastmod></url>\n"
-        for loc in ("", "ta/", "dashboard.html", "goal.html", "about.html", "go.html"))
+        f"  <url><loc>{site}{html.escape(loc)}</loc><lastmod>{lastmod}</lastmod></url>\n"
+        for loc in locs)
     (out / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n",

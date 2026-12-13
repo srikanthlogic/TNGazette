@@ -304,155 +304,303 @@ def _dedupe_gazettes(conn: sqlite3.Connection):
 
 
 
+def _norm_issue_date(raw) -> str:
+    """Normalise a gazette date to ISO YYYY-MM-DD ('' when unparseable)."""
+    s = str(raw or "").strip()
+    if not s:
+        return ""
+    if re.match(r"^\d{4}-\d{2}-\d{2}", s):
+        return s[:10]
+    for fmt in ("%d-%m-%Y", "%d/%m/%Y", "%Y/%m/%d", "%d-%m-%y", "%d/%m/%y"):
+        try:
+            return datetime.strptime(s, fmt).strftime("%Y-%m-%d")
+        except ValueError:
+            continue
+    m = re.search(r"(\d{1,2})[-/](\d{1,2})[-/](\d{2,4})", s)
+    if m:
+        d, mo, y = m.groups()
+        y = int(y)
+        if y < 100:
+            y += 2000
+        return f"{y:04d}-{int(mo):02d}-{int(d):02d}"
+    return s
+
+
+def _deleted_to_status(raw):
+    """Map a CSV Deleted flag to http_status (200 live / 404 dead / None)."""
+    v = str(raw or "").strip().lower()
+    if v in ("true", "1"):
+        return 404
+    if v in ("false", "0"):
+        return 200
+    return None
+
+
+def _norm_url_key(url) -> str:
+    return str(url or "").strip().replace("http://", "https://").replace(" ", "%20")
+
+
+def _fallback_extraordinary_uid(issue_no, issue_date, gazette_number,
+                                category, department, url) -> str:
+    """UID for legacy rows without subject/notification text.
+
+    The canonical UID is identical for every legacy row sharing
+    (issue, date, part), because subject/notification are blank in those
+    files, so INSERT OR IGNORE silently dropped distinct notifications.
+    Including URL/category/department keeps them distinct while true
+    duplicates (same file row in master and a yearly shard) still match.
+    """
+    parts = [str(issue_no or ""), str(issue_date or ""),
+             str(gazette_number or ""), str(category or ""),
+             str(department or ""), _norm_url_key(url)]
+    raw = "|".join(re.sub(r"\s+", " ", p).strip().lower() for p in parts)
+    return hashlib.sha1(raw.encode("utf-8")).hexdigest()
+
+
+def _csv_rows(path):
+    """Read a CSV tolerantly: any header shape, huge fields, NUL-free."""
+    import io as _io
+
+    try:
+        csv.field_size_limit(1 << 30)
+    except OverflowError:  # pragma: no cover - platform dependent
+        csv.field_size_limit(2 ** 31 - 1)
+    text = path.read_text(encoding="utf-8-sig", errors="replace")
+    text = text.replace("\x00", "")
+    rows = []
+    for raw in csv.DictReader(_io.StringIO(text)):
+        row = {}
+        for k, v in (raw or {}).items():
+            key = k.strip() if isinstance(k, str) else k
+            row[key] = v.strip() if isinstance(v, str) else v
+        if row and any(str(v or "").strip() for v in row.values()):
+            rows.append(row)
+    return rows
+
+
+def _to_int(raw) -> int:
+    try:
+        return int(str(raw or "").strip() or 0)
+    except (TypeError, ValueError):
+        try:
+            return int(float(str(raw).strip()))
+        except (TypeError, ValueError):
+            return 0
+
+
 def import_csvs(db_path: Optional[str] = None):
-    """Import existing CSV files into the database."""
+    """Import every canonical CSV in data/ into the database.
+
+    Imports the master files *and* the per-year shards
+    (``ExtraOrdinaryGazattes_{year}.csv`` etc.), tolerating both the
+    legacy schema (``URL``, no Subject) and the current one
+    (``PDF Link`` / ``Subject`` / ``G.O No``). Master rows are imported
+    first so the richest representation of a notification wins; shard
+    rows that are already present are skipped.
+
+    Extraordinary identity: rows with subject/notification use the
+    canonical ``uid``; legacy rows without them use a fallback UID that
+    also covers URL/category/department, and are additionally skipped
+    when their (issue, date, URL) matches an already-imported rich row
+    (the same notification exported under two schemas).
+    """
     conn = get_db(db_path)
     cur = conn.cursor()
     now = now_iso()
 
-    # Import Extraordinary Gazettes
-    csv_path = DATA_DIR / "ExtraOrdinaryGazattes.csv"
-    if csv_path.exists():
-        with open(csv_path, "r", encoding="utf-8") as f:
-            reader = csv.DictReader(f)
-            count = 0
-            for row in reader:
-                try:
-                    issue_date = row.get("Issue Date", "").strip()
-                    if not issue_date:
-                        continue
-                    # Normalize date format
-                    if "-" in issue_date and len(issue_date.split("-")[0]) == 4:
-                        pass  # Already ISO-ish
-                    elif "-" in issue_date:
-                        parts = issue_date.split("-")
-                        if len(parts) == 3:
-                            issue_date = f"{parts[2]}-{parts[1]}-{parts[0]}"
+    def data_files(master_name, yearly_prefix):
+        files = []
+        master = DATA_DIR / master_name
+        if master.exists():
+            files.append(master)
+        files.extend(sorted(DATA_DIR.glob(f"{yearly_prefix}_*.csv")))
+        return files
 
-                    cur.execute("""
-                        INSERT OR IGNORE INTO extraordinary
-                        (issue_no, issue_date, gazette_number, category, department,
-                         subject, notification_no, uid, url, wayback_url, wayback_date,
-                         first_seen)
-                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                    """, (
-                        int(row.get("Issue No", 0)) or 0,
-                        issue_date,
-                        row.get("Gazette Number", "").strip(),
-                        row.get("Category", "").strip(),
-                        row.get("Department", "").strip(),
-                        row.get("Subject", "").strip(),
-                        row.get("Notification No", "").strip(),
-                        make_extraordinary_uid(
-                            int(row.get("Issue No", 0)) or 0,
-                            issue_date,
-                            row.get("Gazette Number", "").strip(),
-                            row.get("Subject", "").strip(),
-                            row.get("Notification No", "").strip(),
-                        ),
-                        row.get("URL", "").strip(),
-                        row.get("Archived URL", "").strip() or None,
-                        row.get("Archived Date", "").strip() or None,
-                        now
-                    ))
-                    count += 1
-                except Exception as e:
-                    pass
-            conn.commit()
-            print(f"Imported {count} extraordinary gazettes from CSV")
+    # --- extraordinary ------------------------------------------------------
+    canonical_seen, fallback_seen, rich_loose = set(), set(), set()
+    notif_seen = set()
 
-    # Import Gazette Issues
-    csv_path = DATA_DIR / "GazatteIssues.csv"
-    if csv_path.exists():
-        with open(csv_path, "r", encoding="utf-8") as f:
-            reader = csv.DictReader(f)
-            count = 0
-            for row in reader:
-                try:
-                    issue_info = row.get("Issue No and Date", "").strip()
-                    if not issue_info:
-                        continue
-                    # Parse "16 - dt. 19-04-2023" or "5 - dt. 02-02-2022" format
-                    m = re.match(r"(\d+)\s*-\s*dt\.?\s*(\d{1,2}[-/]\d{1,2}[-/]\d{2,4})", issue_info)
-                    if not m:
-                        continue
-                    issue_no = int(m.group(1))
-                    date_str = m.group(2)
-                    # Normalize 2-digit year to 4-digit
-                    for fmt in ["%d-%m-%Y", "%d-%m-%y", "%d/%m/%Y"]:
-                        try:
-                            dt = datetime.strptime(date_str, fmt)
-                            if dt.year < 100:
-                                dt = dt.replace(year=dt.year + 2000)
-                            issue_date = dt.strftime("%Y-%m-%d")
-                            year = dt.year
-                            break
-                        except ValueError:
-                            continue
-                    else:
-                        continue
+    def _notif_key(issue_no_, issue_date_, gazette_number_, notification_no_, url_=""):
+        if not notification_no_:
+            return None
+        gaz = re.sub(r"\s+", "", str(gazette_number_ or "")).lower()
+        notif = re.sub(r"\s+", " ", str(notification_no_)).strip().lower()
+        # Same notification number can recur for distinct documents
+        # (e.g. English/Tamil versions in different PDFs), so the PDF
+        # filename is part of the identity.
+        fname = _norm_url_key(url_).rsplit("/", 1)[-1]
+        return (issue_no_, issue_date_, gaz, notif, fname)
 
+    for r in conn.execute(
+            "SELECT uid, issue_no, issue_date, gazette_number, category,"
+            " department, subject, notification_no, url FROM extraordinary"):
+        if r["uid"]:
+            canonical_seen.add(r["uid"])
+        loose = (r["issue_no"], r["issue_date"], _norm_url_key(r["url"]))
+        nk = _notif_key(r["issue_no"], r["issue_date"], r["gazette_number"],
+                        r["notification_no"], r["url"])
+        if nk:
+            notif_seen.add(nk)
+        if r["subject"] or r["notification_no"]:
+            rich_loose.add(loose)
+        else:
+            fallback_seen.add(_fallback_extraordinary_uid(
+                r["issue_no"], r["issue_date"], r["gazette_number"],
+                r["category"], r["department"], r["url"]))
+
+    extra_imported = 0
+    for csv_path in data_files("ExtraOrdinaryGazattes.csv", "ExtraOrdinaryGazattes"):
+        # Notification-key dedupe applies across files only: within one
+        # file, rows sharing a notification number + PDF can still be
+        # distinct notifications (English/Tamil versions), distinguished
+        # by subject in the canonical UID.
+        pending_notif = set()
+        for row in _csv_rows(csv_path):
+            issue_date = _norm_issue_date(row.get("Issue Date"))
+            if not issue_date:
+                continue
+            issue_no = _to_int(row.get("Issue No"))
+            gazette_number = (row.get("Gazette Number")
+                              or row.get("Extraordinary Part & Section") or "")
+            category = row.get("Category") or row.get("Extraordinary Type") or ""
+            department = row.get("Department") or ""
+            subject = row.get("Subject") or ""
+            notification_no = (row.get("Notification No")
+                               or row.get("G.O No") or "")
+            url = row.get("URL") or row.get("PDF Link") or ""
+            rich = bool(subject or notification_no)
+            loose = (issue_no, issue_date, _norm_url_key(url))
+            if rich:
+                uid = make_extraordinary_uid(
+                    issue_no, issue_date, gazette_number, subject, notification_no)
+                # Same notification exported under another schema may carry
+                # a differently-worded Subject (e.g. whole-PDF text glued
+                # into yearly shards) but the same Notification/G.O. No;
+                # dedupe on that so it is not imported twice.
+                nk = _notif_key(issue_no, issue_date, gazette_number,
+                                notification_no, url)
+                if uid in canonical_seen or (nk is not None and nk in notif_seen):
+                    continue
+            else:
+                uid = _fallback_extraordinary_uid(
+                    issue_no, issue_date, gazette_number, category,
+                    department, url)
+                if uid in canonical_seen or uid in fallback_seen or loose in rich_loose:
+                    continue
+            cur.execute("""
+                INSERT OR IGNORE INTO extraordinary
+                (issue_no, issue_date, gazette_number, category, department,
+                 subject, notification_no, uid, url, http_status,
+                 wayback_url, wayback_date, first_seen)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """, (
+                issue_no, issue_date, gazette_number, category, department,
+                subject, notification_no, uid, url,
+                _deleted_to_status(row.get("Deleted")),
+                row.get("Archived URL") or None,
+                row.get("Archived Date") or None,
+                now,
+            ))
+            if cur.rowcount:
+                extra_imported += 1
+                canonical_seen.add(uid)
+                if rich:
+                    rich_loose.add(loose)
+                    nk = _notif_key(issue_no, issue_date, gazette_number,
+                                    notification_no, url)
+                    if nk:
+                        pending_notif.add(nk)
+                else:
+                    fallback_seen.add(uid)
+        notif_seen |= pending_notif
+        conn.commit()
+    print(f"Imported {extra_imported} extraordinary gazettes from CSV")
+
+    # --- gazette issues -----------------------------------------------------
+    issues_imported = 0
+    for csv_path in data_files("GazatteIssues.csv", "GazatteIssues"):
+        for row in _csv_rows(csv_path):
+            issue_info = row.get("Issue No and Date") or ""
+            issue_date = _norm_issue_date(row.get("Date"))
+            issue_no = _to_int(row.get("Issue No"))
+            if not issue_date or not issue_no:
+                m = re.search(r"(\d+)\D*?(\d{1,2}[-/]\d{1,2}[-/]\d{2,4})",
+                              issue_info or "")
+                if not m:
+                    continue
+                issue_no = int(m.group(1))
+                issue_date = _norm_issue_date(m.group(2))
+            if not issue_date or not issue_no:
+                continue
+            cur.execute("""
+                INSERT OR IGNORE INTO gazette_issues
+                (year, issue_no, issue_date, particulars, url)
+                VALUES (?, ?, ?, ?, ?)
+            """, (
+                int(issue_date[:4]), issue_no, issue_date,
+                row.get("Particulars") or "",
+                row.get("URL") or "",
+            ))
+            if cur.rowcount:
+                issues_imported += 1
+        conn.commit()
+    print(f"Imported {issues_imported} gazette issues from CSV")
+
+    # --- regular gazettes ---------------------------------------------------
+    gaz_imported = 0
+    for csv_path in data_files("Gazattes.csv", "Gazattes"):
+        for row in _csv_rows(csv_path):
+            issue_date = _norm_issue_date(row.get("Date"))
+            part = row.get("Part") or ""
+            if not issue_date or not part:
+                continue
+            issue_no = _to_int(row.get("Issue"))
+            year = int(issue_date[:4])
+
+            issue_id = None
+            if issue_no:
+                # Match on the full (year, issue_no, issue_date) key: the
+                # site reuses issue numbers on different dates, and the
+                # old (year, issue_no) lookup attached rows to the wrong
+                # issue and then deduped them away.
+                cur.execute(
+                    "SELECT id FROM gazette_issues"
+                    " WHERE year = ? AND issue_no = ? AND issue_date = ?",
+                    (year, issue_no, issue_date))
+                issue_row = cur.fetchone()
+                if not issue_row:
                     cur.execute("""
                         INSERT OR IGNORE INTO gazette_issues
                         (year, issue_no, issue_date, particulars, url)
-                        VALUES (?, ?, ?, ?, ?)
-                    """, (
-                        year, issue_no, issue_date,
-                        row.get("Particulars", "").strip(),
-                        row.get("URL", "").strip()
-                    ))
-                    count += 1
-                except Exception:
-                    pass
-            conn.commit()
-            print(f"Imported {count} gazette issues from CSV")
-
-    # Import Regular Gazettes
-    csv_path = DATA_DIR / "Gazattes.csv"
-    if csv_path.exists():
-        with open(csv_path, "r", encoding="utf-8") as f:
-            reader = csv.DictReader(f)
-            count = 0
-            for row in reader:
-                try:
-                    issue_date = row.get("Date", "").strip()
-                    if not issue_date:
-                        continue
-                    issue_no = int(row.get("Issue", 0)) or 0
-                    year_str = issue_date[:4] if len(issue_date) >= 4 else "2008"
-                    year = int(year_str)
-
-                    # Find the issue_id
+                        VALUES (?, ?, ?, '', '')
+                    """, (year, issue_no, issue_date))
                     cur.execute(
-                        "SELECT id FROM gazette_issues WHERE year = ? AND issue_no = ?",
-                        (year, issue_no)
-                    )
+                        "SELECT id FROM gazette_issues"
+                        " WHERE year = ? AND issue_no = ? AND issue_date = ?",
+                        (year, issue_no, issue_date))
                     issue_row = cur.fetchone()
-                    issue_id = issue_row["id"] if issue_row else None
+                issue_id = issue_row["id"] if issue_row else None
 
-                    wayback_url = row.get("Archived URL", "").strip() or None
-                    wayback_date = row.get("Archived Date", "").strip() or None
-
-                    cur.execute("""
-                        INSERT OR IGNORE INTO gazettes
-                        (issue_id, part, content, url, issue_date, year,
-                         wayback_url, wayback_date, first_seen)
-                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-                    """, (
-                        issue_id,
-                        row.get("Part", "").strip(),
-                        row.get("Content", "").strip(),
-                        row.get("URL", "").strip(),
-                        issue_date, year,
-                        wayback_url, wayback_date, now
-                    ))
-                    count += 1
-                except Exception:
-                    pass
-            conn.commit()
-            print(f"Imported {count} gazettes from CSV")
+            cur.execute("""
+                INSERT OR IGNORE INTO gazettes
+                (issue_id, part, content, url, issue_date, year, http_status,
+                 wayback_url, wayback_date, first_seen)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """, (
+                issue_id, part, row.get("Content") or "",
+                row.get("URL") or "", issue_date, year,
+                _deleted_to_status(row.get("Deleted")),
+                row.get("Archived URL") or None,
+                row.get("Archived Date") or None,
+                now,
+            ))
+            if cur.rowcount:
+                gaz_imported += 1
+        conn.commit()
+    print(f"Imported {gaz_imported} gazettes from CSV")
 
     conn.close()
+
 
 
 def export_csvs(db_path: Optional[str] = None):
@@ -528,6 +676,143 @@ def export_csvs(db_path: Optional[str] = None):
             writer.writeheader()
             writer.writerows([dict(r) for r in rows])
         print(f"Exported {len(rows)} gazette issues")
+
+    # --- per-year shards ----------------------------------------------------
+    # The weekly pages, site stats and Telegram alerts read the per-year
+    # files (Gazattes_{year}.csv etc.), which were previously written only
+    # by the external daily pipeline; when that pipeline is not running
+    # they fell months behind the DB. Regenerate them from the DB here,
+    # in the shard schemas those consumers expect.
+    def _iso_to_dmy(iso):
+        iso = str(iso or "")
+        if len(iso) == 10 and iso[4] == "-" and iso[7] == "-":
+            return f"{iso[8:10]}-{iso[5:7]}-{iso[0:4]}"
+        return iso
+
+    def _write_shard(path, fieldnames, shard_rows):
+        # GitHub rejects files over 100 MB; skip (with a warning) rather
+        # than write an uncommittable shard (the 2025 extraordinary index
+        # is the known case and stays gitignored/absent by design).
+        size = sum(len(str(v or "")) + 8 for r in shard_rows for v in r.values())
+        if size > 90_000_000:
+            print(f"WARNING: skipping {path.name}: ~{size // 1_000_000} MB "
+                  f"exceeds the per-file size limit")
+            return 0
+        with open(path, "w", newline="", encoding="utf-8") as f:
+            writer = csv.DictWriter(f, fieldnames=fieldnames,
+                                    extrasaction="ignore")
+            writer.writeheader()
+            writer.writerows(shard_rows)
+        print(f"Exported {len(shard_rows)} rows to {path.name}")
+        return len(shard_rows)
+
+    extra_fields = ["Issue No", "Issue Date", "Extraordinary Part & Section",
+                    "PDF Link", "Extraordinary Type", "Subject", "Department",
+                    "G.O No"]
+    years = [r[0] for r in conn.execute(
+        "SELECT DISTINCT substr(issue_date, 1, 4) FROM extraordinary"
+        " WHERE issue_date IS NOT NULL AND issue_date != '' ORDER BY 1")]
+    for year in years:
+        shard = []
+        for r in conn.execute("""
+                SELECT issue_no, issue_date, gazette_number, url, category,
+                       subject, department, notification_no
+                FROM extraordinary WHERE substr(issue_date, 1, 4) = ?
+                ORDER BY issue_date, issue_no
+                """, (year,)):
+            shard.append({
+                "Issue No": r["issue_no"],
+                "Issue Date": _iso_to_dmy(r["issue_date"]),
+                "Extraordinary Part & Section": r["gazette_number"] or "",
+                "PDF Link": r["url"] or "",
+                "Extraordinary Type": r["category"] or "",
+                "Subject": r["subject"] or "",
+                "Department": r["department"] or "",
+                "G.O No": r["notification_no"] or "",
+            })
+        # Only refresh shards that already exist (plus the latest year,
+        # whose shard the weekly pages read); creating shards for every
+        # year would change the stats site's documents-vs-rows counting.
+        path = DATA_DIR / f"ExtraOrdinaryGazattes_{year}.csv"
+        if shard and (path.exists() or str(year) == str(years[-1])):
+            _write_shard(path, extra_fields, shard)
+
+    gaz_fields = ["Part", "Content", "URL", "Date", "Issue", "Deleted",
+                  "Archived URL", "Archived Date"]
+    years = [r[0] for r in conn.execute(
+        "SELECT DISTINCT year FROM gazettes WHERE year IS NOT NULL ORDER BY 1")]
+    for year in years:
+        shard = []
+        seen_urls = set()
+        for r in conn.execute("""
+                SELECT g.part, g.content, g.url, g.issue_date,
+                       COALESCE(gi.issue_no, '') AS issue_no,
+                       CASE WHEN g.http_status = 200 THEN 'False'
+                            WHEN g.http_status IS NOT NULL THEN 'True'
+                            ELSE '' END AS deleted,
+                       g.wayback_url, g.wayback_date
+                FROM gazettes g LEFT JOIN gazette_issues gi ON g.issue_id = gi.id
+                WHERE g.year = ? ORDER BY g.issue_date, g.part
+                """, (year,)):
+            # Yearly gazette files publish documents, not listing
+            # entries: collapse duplicate URLs (the DB key is
+            # (issue, part, url), so a reused issue number on a second
+            # date produces the same URL twice).
+            url_key = str(r["url"] or "").strip()
+            if url_key:
+                if url_key in seen_urls:
+                    continue
+                seen_urls.add(url_key)
+            shard.append({
+                "Part": r["part"] or "", "Content": r["content"] or "",
+                "URL": r["url"] or "", "Date": r["issue_date"] or "",
+                "Issue": r["issue_no"], "Deleted": r["deleted"] or "",
+                "Archived URL": r["wayback_url"] or "",
+                "Archived Date": r["wayback_date"] or "",
+            })
+        path = DATA_DIR / f"Gazattes_{year}.csv"
+        if shard and (path.exists() or str(year) == str(years[-1])):
+            _write_shard(path, gaz_fields, shard)
+
+    issue_fields = ["Issue No", "Issue No and Date", "Date", "URL"]
+    legacy_issue_fields = ["", "Issue No and Date", "Particulars", "URL"]
+    years = [r[0] for r in conn.execute(
+        "SELECT DISTINCT year FROM gazette_issues ORDER BY 1")]
+    for year in years:
+        shard = []
+        for r in conn.execute("""
+                SELECT issue_no, issue_date, particulars, url FROM gazette_issues
+                WHERE year = ? ORDER BY issue_date, issue_no
+                """, (year,)):
+            shard.append({
+                "Issue No": r["issue_no"],
+                "Issue No and Date": f'{r["issue_no"]} - dt. {_iso_to_dmy(r["issue_date"])}',
+                "Date": r["issue_date"] or "",
+                "Particulars": r["particulars"] or "",
+                "URL": r["url"] or "",
+            })
+        path = DATA_DIR / f"GazatteIssues_{year}.csv"
+        if shard and (path.exists() or str(year) == str(years[-1])):
+            # Preserve the on-disk format: GazatteIssues_2023.csv is the
+            # legacy shape ("", Issue No and Date, Particulars, URL) and
+            # consumers/tests rely on it staying that way.
+            legacy = False
+            if path.exists():
+                try:
+                    with open(path, newline="", encoding="utf-8") as fh:
+                        legacy = next(csv.reader(fh), []) == legacy_issue_fields
+                except (OSError, StopIteration):
+                    legacy = False
+            if legacy:
+                legacy_rows = [{
+                    "": i,
+                    "Issue No and Date": r["Issue No and Date"],
+                    "Particulars": r["Particulars"],
+                    "URL": r["URL"],
+                } for i, r in enumerate(shard)]
+                _write_shard(path, legacy_issue_fields, legacy_rows)
+            else:
+                _write_shard(path, issue_fields, shard)
 
     conn.close()
 

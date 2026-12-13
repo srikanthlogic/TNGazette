@@ -934,6 +934,49 @@ def generate_report(fmt: str = "text") -> str:
     if fmt == "json":
         return json.dumps(stats, indent=2)
 
+    if fmt == "csv":
+        import csv as _csv
+        import io as _io
+
+        buf = _io.StringIO()
+        writer = _csv.writer(buf, lineterminator="\n")
+        writer.writerow(["table", "year", "total", "live", "deleted_404",
+                         "unchecked"])
+        conn = get_db()
+        try:
+            per_year = {}
+            for table, year_expr in (
+                    ("extraordinary", "substr(issue_date, 1, 4)"),
+                    ("gazettes", "year")):
+                for row in conn.execute(f"""
+                        SELECT {year_expr} AS year, COUNT(*) AS total,
+                               SUM(http_status = 200) AS live,
+                               SUM(http_status = 404) AS deleted,
+                               SUM(http_status IS NULL) AS unchecked
+                        FROM {table} GROUP BY year ORDER BY year
+                        """):
+                    per_year.setdefault(str(row["year"]), {})[table] = row
+        finally:
+            conn.close()
+        for year in sorted(per_year, key=lambda y: str(y)):
+            for table in ("extraordinary", "gazettes"):
+                row = per_year[year].get(table)
+                if row is None:
+                    continue
+                writer.writerow([table, year, row["total"],
+                                 row["live"] or 0, row["deleted"] or 0,
+                                 row["unchecked"] or 0])
+        writer.writerow(["extraordinary", "", stats["extraordinary_total"],
+                         stats["extraordinary_live"],
+                         stats["extraordinary_404"],
+                         stats["extraordinary_unchecked"]])
+        writer.writerow(["gazettes", "", stats["gazettes_total"],
+                         stats["gazettes_live"], stats["gazettes_404"],
+                         stats["gazettes_unchecked"]])
+        writer.writerow(["gazette_issues", "", stats["gazette_issues_total"],
+                         "", "", ""])
+        return buf.getvalue().rstrip("\n")
+
     lines = []
     lines.append("=" * 60)
     lines.append("TN GAZETTE DATABASE REPORT")

@@ -79,10 +79,13 @@ def parse_ord_date(s):
 
 
 def parse_extra_date(s):
-    try:
-        return datetime.strptime(str(s).strip(), "%d-%m-%Y").date()
-    except ValueError:
-        return None
+    # Per-year shards store DD-MM-YYYY; the master export stores ISO.
+    for fmt in ("%d-%m-%Y", "%Y-%m-%d"):
+        try:
+            return datetime.strptime(str(s).strip(), fmt).date()
+        except ValueError:
+            continue
+    return None
 
 
 def collect_items(today, max_age_days):
@@ -93,13 +96,22 @@ def collect_items(today, max_age_days):
     cutoff = today - timedelta(days=max_age_days)
 
     ordinary, extraordinary, seen_all = [], [], []
+    seen_urls = set()
 
-    for path in sorted(glob.glob(str(PROJECT / "data" / "Gazattes_*.csv"))):
+    # Per-year shards first, then the master file: years whose shard is
+    # absent (e.g. the size-skipped 2025 extraordinary shard) or stale
+    # still alert from the master, deduped by URL.
+    gaz_paths = sorted(glob.glob(str(PROJECT / "data" / "Gazattes_*.csv")))
+    master_gaz = PROJECT / "data" / "Gazattes.csv"
+    if master_gaz.exists():
+        gaz_paths.append(str(master_gaz))
+    for path in gaz_paths:
         cols = csv_columns(Path(path), GAZATTES_COLUMNS)
         for r in read_rows(Path(path), cols):
             url = str(r.get("URL") or "").strip()
-            if not url:
+            if not url or url in seen_urls:
                 continue
+            seen_urls.add(url)
             seen_all.append(url)
             if url in sent or str(r.get("Deleted", "")).strip().lower() == "true":
                 continue
@@ -112,12 +124,21 @@ def collect_items(today, max_age_days):
                 "url": url,
             })
 
-    for path in sorted(glob.glob(str(PROJECT / "data" / "ExtraOrdinaryGazattes_*.csv"))):
+    seen_urls = set()  # dedupe within the extraordinary family only
+    extra_paths = sorted(
+        glob.glob(str(PROJECT / "data" / "ExtraOrdinaryGazattes_*.csv")))
+    master_extra = PROJECT / "data" / "ExtraOrdinaryGazattes.csv"
+    if master_extra.exists():
+        extra_paths.append(str(master_extra))
+    for path in extra_paths:
         cols = csv_columns(Path(path), EXTRAORDINARY_COLUMNS)
         for r in read_rows(Path(path), cols):
-            url = str(r.get("PDF Link") or "").strip()
-            if not url:
+            # Shards use PDF Link / Part & Section / G.O No; the master
+            # export uses URL / Gazette Number / Notification No.
+            url = str(r.get("PDF Link") or r.get("URL") or "").strip()
+            if not url or url in seen_urls:
                 continue
+            seen_urls.add(url)
             seen_all.append(url)
             if url in sent:
                 continue
@@ -125,11 +146,13 @@ def collect_items(today, max_age_days):
             extraordinary.append({
                 "key": url, "date": d, "recent": bool(d and d >= cutoff),
                 "issue": str(r.get("Issue No") or "").strip(),
-                "part": str(r.get("Extraordinary Part & Section") or "").strip(),
-                "etype": str(r.get("Extraordinary Type") or "").strip(),
+                "part": str(r.get("Extraordinary Part & Section")
+                            or r.get("Gazette Number") or "").strip(),
+                "etype": str(r.get("Extraordinary Type")
+                             or r.get("Category") or "").strip(),
                 "subject": str(r.get("Subject") or "").strip(),
                 "dept": str(r.get("Department") or "").strip(),
-                "go": str(r.get("G.O No") or "").strip(),
+                "go": str(r.get("G.O No") or r.get("Notification No") or "").strip(),
                 "url": url,
             })
 

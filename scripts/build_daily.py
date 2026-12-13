@@ -150,12 +150,12 @@ def page_shell(title, body, rel_root="../"):
 <body>
 <header>
   <nav>
-    <a href="{rel_root}../index.html">Overview</a>
-    <a href="{rel_root}../data.html">Data</a>
-    <a href="{rel_root}../archives.html">Archives</a>
-    <a href="{rel_root}../weekly/">Weekly</a>
-    <a href="{rel_root}">Daily</a>
-    <a href="{rel_root}../about.html">About</a>
+    <a href="{rel_root}index.html">Overview</a>
+    <a href="{rel_root}data.html">Data</a>
+    <a href="{rel_root}archives.html">Archives</a>
+    <a href="{rel_root}weekly/">Weekly</a>
+    <a href="./">Daily</a>
+    <a href="{rel_root}about.html">About</a>
   </nav>
 </header>
 <main>
@@ -169,7 +169,11 @@ def page_shell(title, body, rel_root="../"):
 """
 
 
-def build_day_page(day, by_source, counts, is_init=False):
+def build_day_page(day, by_source, counts=None, is_init=False):
+    # Header counts must describe the rows actually rendered: on the
+    # pending-fallback path `counts` (fresh rows only) is all-zero while
+    # the page lists pending items.
+    counts = {src: len(rows) for src, rows in by_source.items()}
     total = sum(counts.values())
     secs = []
     if is_init:
@@ -189,10 +193,18 @@ def build_day_page(day, by_source, counts, is_init=False):
     return page_shell(f"Daily TN {day.isoformat()}", head + "\n".join(secs))
 
 
+def count_page_items(path):
+    """Number of item <li> entries on a generated day page (0 if unreadable)."""
+    try:
+        return path.read_text(encoding="utf-8").count("<li>")
+    except OSError:
+        return 0
+
+
 def build_index(days):
     rows = "\n".join(
         f'  <li><a href="{d.isoformat()}.html">{d.strftime("%d %b %Y")}</a> — '
-        f'{n} item(s)</li>' for d, n in days)
+        f'{n if n is not None else 0} item(s)</li>' for d, n in days)
     body = ("<h2>Daily TN — underreported document feeds</h2>\n"
             "<p>Each day the pipeline diffs official feeds — Government Orders, "
             "the What's New document board (audit reports, circulars, policy "
@@ -319,9 +331,10 @@ def main():
         build_day_page(today, day_page_rows, counts, is_init=args.init),
         encoding="utf-8")
 
-    # index: walk all dated pages
+    # index: walk all dated pages, counting the items actually listed on
+    # each (older pages are frozen, so their counts come from the files).
     days = sorted(
-        ((date.fromisoformat(p.stem), None)
+        ((date.fromisoformat(p.stem), count_page_items(p))
          for p in DAILY_DOCS.glob("????-??-??.html")),
         reverse=True)
     (DAILY_DOCS / "index.html").write_text(

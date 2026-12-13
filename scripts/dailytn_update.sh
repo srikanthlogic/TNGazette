@@ -52,15 +52,19 @@ OUT="$(python3 scripts/build_daily.py 2>&1)"; rc=$?
 echo "$TAG $OUT"
 [ $rc -eq 0 ] || exit $rc
 
-# ---- stage 3: commit + push ------------------------------------------------
-if [ "${PUSH:-0}" = "1" ] && ! git diff --quiet -- data/dailytn docs/daily state/dailytn-state.json 2>/dev/null ||
-   [ -n "$(git status --porcelain -- data/dailytn docs/daily state/dailytn-state.json 2>/dev/null)" ]; then
-  git add data/dailytn docs/daily state/dailytn-state.json 2>/dev/null
-  if ! git diff --cached --quiet 2>/dev/null; then
-    if git commit -q -m "Daily TN ($today): ${OUT#DTN_BUILD: }" && git push -q origin main 2>/dev/null; then
-      echo "$TAG committed + pushed"
-    else
-      echo "$TAG commit/push failed (non-fatal)"
+# ---- stage 3: commit + push (only when PUSH=1) -----------------------------
+# The whole block is gated on PUSH=1: with PUSH unset/0 a run only builds
+# pages/CSVs locally and must never commit or push.
+if [ "${PUSH:-0}" = "1" ]; then
+  if ! git diff --quiet -- data/dailytn docs/daily state/dailytn-state.json 2>/dev/null ||
+     [ -n "$(git status --porcelain -- data/dailytn docs/daily state/dailytn-state.json 2>/dev/null)" ]; then
+    git add data/dailytn docs/daily state/dailytn-state.json 2>/dev/null
+    if ! git diff --cached --quiet 2>/dev/null; then
+      if git commit -q -m "Daily TN ($today): ${OUT#DTN_BUILD: }" && git push -q origin main 2>/dev/null; then
+        echo "$TAG committed + pushed"
+      else
+        echo "$TAG commit/push failed (non-fatal)"
+      fi
     fi
   fi
 fi

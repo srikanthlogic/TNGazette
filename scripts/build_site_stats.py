@@ -110,8 +110,12 @@ def scan(path: Path, date_col: str, key_col: str | None = None) -> YearCounts:
     seen: set[str] = set()
     with path.open(newline="", encoding="utf-8-sig", errors="replace") as fh:
         for row in csv.DictReader(fh):
-            if key_col:
-                key = (row.get(key_col) or "").strip()
+            # Shards name the link column "PDF Link", masters "URL".
+            link_col = key_col
+            if link_col and link_col not in row:
+                link_col = "PDF Link" if "PDF Link" in row else "URL"
+            if link_col:
+                key = (row.get(link_col) or "").strip()
                 if key:
                     if key in seen:
                         continue
@@ -121,7 +125,7 @@ def scan(path: Path, date_col: str, key_col: str | None = None) -> YearCounts:
             if when:
                 year = int(when[:4])
             else:
-                m = re.search(r"/(\d{4})/", row.get(key_col or "", "") or "")
+                m = re.search(r"/(\d{4})/", row.get(link_col or "", "") or "")
                 if m:
                     year = int(m.group(1))
             if year is None:

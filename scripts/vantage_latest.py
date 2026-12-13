@@ -21,9 +21,9 @@ from datetime import datetime
 from pathlib import Path
 
 import requests
-from bs4 import BeautifulSoup
 
-from tn_lib import BASE_URL, listing_url, norm_href, split_issue_text
+from tn_lib import (BASE_URL, find_listing_table, listing_url, make_soup,
+                     norm_href, split_issue_text)
 
 HEADERS = ["Issue No", "Issue Date", "Extraordinary Part & Section", "PDF Link",
            "Extraordinary Type", "Subject", "Department", "G.O No"]
@@ -44,8 +44,8 @@ def fetch(session, url, timeout=30, tries=2):
 
 
 def parse_issue_listing(html):
-    soup = BeautifulSoup(html, "html.parser")
-    table = soup.find("table")
+    soup = make_soup(html)
+    table = find_listing_table(soup, ("Issue No",))
     if not table:
         return []
     issues, seen = [], set()
@@ -75,8 +75,8 @@ def parse_issue_listing(html):
 
 
 def parse_issue_details(html):
-    soup = BeautifulSoup(html, "html.parser")
-    table = soup.find("table")
+    soup = make_soup(html)
+    table = find_listing_table(soup, ("Content",))
     if not table:
         return []
     rows = []
@@ -94,27 +94,29 @@ def parse_issue_details(html):
 
 
 def parse_extraordinary(html):
-    soup = BeautifulSoup(html, "html.parser")
-    table = soup.find("table")
+    soup = make_soup(html)
+    table = find_listing_table(soup, ("Issue No", "Issue Date"))
     if not table:
         return []
     out = []
     for row in table.find_all("tr")[1:]:
         cells = row.find_all("td")
-        if len(cells) < 7:
+        if len(cells) < 5:
             continue
+        # Modern listings have 7 columns; legacy ones have 5 (no Department
+        # / Notification No). Pad missing trailing columns instead of
+        # dropping the row.
+        texts = [c.get_text(strip=True) for c in cells]
+        texts += [""] * (7 - len(texts))
         link = cells[2].find("a")
-        pdf_link = link.get("href", "") if link else ""
-        if pdf_link and not pdf_link.startswith("http"):
-            pdf_link = BASE_URL + pdf_link.lstrip("/")
-        values = [cells[0].get_text(strip=True),
-                  cells[1].get_text(strip=True),
-                  cells[2].get_text(strip=True),
-                  pdf_link,
-                  cells[3].get_text(strip=True),
-                  cells[4].get_text(strip=True),
-                  cells[5].get_text(strip=True),
-                  cells[6].get_text(strip=True)]
+        pdf_link = norm_href(link.get("href", "") if link else "")
+        if not pdf_link.lower().endswith(".pdf"):
+            for a in row.find_all("a", href=True):
+                if a["href"].lower().split("?")[0].endswith(".pdf"):
+                    pdf_link = norm_href(a["href"])
+                    break
+        values = [texts[0], texts[1], texts[2], pdf_link,
+                  texts[3], texts[4], texts[5], texts[6]]
         out.append(dict(zip(HEADERS, values)))
     return out
 

@@ -3,9 +3,9 @@
 import base64, csv, io, datetime, sys, requests
 from pathlib import Path
 
-from tn_lib import merge_by_key, read_rows
+from tn_lib import (find_listing_table, make_soup, merge_by_key,
+                     norm_href, read_rows)
 import pandas as pd
-from bs4 import BeautifulSoup
 
 years = [
     (base64.b64encode(str(y).encode()).decode(), y)
@@ -32,8 +32,8 @@ for b64_id, year in years:
         print(f'  Error fetching {year}: {e}')
         failed_years.append(year)
         continue
-    soup = BeautifulSoup(resp.content, 'html.parser')
-    table = soup.find('table')
+    soup = make_soup(resp.content)
+    table = find_listing_table(soup, ('Issue No', 'Issue Date'))
     if not table:
         print(f'  No table found for {year}')
         failed_years.append(year)
@@ -42,20 +42,14 @@ for b64_id, year in years:
     data = []
     for row in rows[1:]:
         cells = row.find_all('td')
-        if len(cells) >= 7:
+        if len(cells) >= 5:
+            texts = [c.get_text(strip=True) for c in cells]
+            texts += [''] * (7 - len(texts))  # legacy 5-column listings
             link = cells[2].find('a')
-            pdf_link = link.get('href', '') if link else ''
-            if pdf_link and not pdf_link.startswith('http'):
-                pdf_link = 'https://www.stationeryprinting.tn.gov.in/' + pdf_link.lstrip('/')
+            pdf_link = norm_href(link.get('href', '') if link else '')
             data.append([
-                cells[0].get_text(strip=True),
-                cells[1].get_text(strip=True),
-                cells[2].get_text(strip=True),
-                pdf_link,
-                cells[3].get_text(strip=True),
-                cells[4].get_text(strip=True),
-                cells[5].get_text(strip=True),
-                cells[6].get_text(strip=True),
+                texts[0], texts[1], texts[2], pdf_link,
+                texts[3], texts[4], texts[5], texts[6],
             ])
     
     filepath_csv = f'data/ExtraOrdinaryGazattes_{year}.csv'

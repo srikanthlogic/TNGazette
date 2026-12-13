@@ -108,9 +108,22 @@ def parse_extraordinary_url(url: str) -> Optional[dict]:
     Returns dict with: issue_no, year, part, section, format_era
     """
     fname = url.split("/")[-1].replace(".pdf", "")
+    # The /{year}/ directory segment disambiguates eras whose filename
+    # shapes are identical (e.g. hyphenated 2008 vs 2009-2016 names).
+    _ym = re.search(r"/(\d{4})/", url or "")
+    path_year = int(_ym.group(1)) if _ym else None
+
+    def _hyphen_era(default):
+        if path_year == 2008:
+            return "2008"
+        if path_year is not None and 2009 <= path_year <= 2016:
+            return "2009-2016"
+        return default
 
     # Pattern: 2023+ format: {issue}_Ex_{Part}_{Section}_{year}
-    m = re.match(r"^(\d+)[-_]Ex[-_]?P?[-_]?([IVXL]+)[-_]([\d\w()]+)[-_](\d{4})$", fname, re.IGNORECASE)
+    # Underscore separators only: hyphenated names belong to the older eras
+    # below, and a permissive [-_] here would mislabel them 2023+.
+    m = re.match(r"^(\d+)_Ex(?:_P)?_([IVXL]+)_([\d\w()]+)_(\d{4})$", fname, re.IGNORECASE)
     if m:
         return {
             "issue_no": int(m.group(1)),
@@ -121,7 +134,7 @@ def parse_extraordinary_url(url: str) -> Optional[dict]:
         }
 
     # Pattern with E suffix: {issue}_Ex_{Part}_{Section}_E_{year}
-    m = re.match(r"^(\d+)[-_]Ex[-_]?P?[-_]?([IVXL]+)[-_]([\d\w()]+)[-_]E[-_]?(\d{4})$", fname, re.IGNORECASE)
+    m = re.match(r"^(\d+)_Ex(?:_P)?_([IVXL]+)_([\d\w()]+)_E_?(\d{4})$", fname, re.IGNORECASE)
     if m:
         return {
             "issue_no": int(m.group(1)),
@@ -132,8 +145,9 @@ def parse_extraordinary_url(url: str) -> Optional[dict]:
             "extra": "E",
         }
 
-    # Pattern 2017-2022: {issue}_Ex_{Part}_{Section}
-    m = re.match(r"^(\d+)[-_]Ex[-_]?P?[-_]?([IVXL]+)[-_](\d+\w?)$", fname, re.IGNORECASE)
+    # Pattern 2017-2022: {issue}_Ex_{Part}_{Section} (underscores only;
+    # hyphenated pre-2017 names must fall through to their eras below)
+    m = re.match(r"^(\d+)_Ex(?:_P)?_([IVXL]+)_(\d+\w?)$", fname, re.IGNORECASE)
     if m:
         return {
             "issue_no": int(m.group(1)),
@@ -144,7 +158,7 @@ def parse_extraordinary_url(url: str) -> Optional[dict]:
         }
 
     # Pattern with E: {issue}_Ex_{Part}_{Section}_E
-    m = re.match(r"^(\d+)[-_]Ex[-_]?P?[-_]?([IVXL]+)[-_](\d+\w?)[-_]E$", fname, re.IGNORECASE)
+    m = re.match(r"^(\d+)_Ex(?:_P)?_([IVXL]+)_(\d+\w?)_E$", fname, re.IGNORECASE)
     if m:
         return {
             "issue_no": int(m.group(1)),
@@ -163,7 +177,7 @@ def parse_extraordinary_url(url: str) -> Optional[dict]:
             "part": m.group(2).upper(),
             "section": m.group(3).lower(),
             "year": None,
-            "format_era": "2009-2016",
+            "format_era": _hyphen_era("2009-2016"),
         }
 
     # Pattern 2008: {issue}-{Ex|P}-{Part}-{Section} (various separators)
@@ -185,7 +199,7 @@ def parse_extraordinary_url(url: str) -> Optional[dict]:
             "part": m.group(2).upper(),
             "section": m.group(3).lower(),
             "year": None,
-            "format_era": "2008",
+            "format_era": _hyphen_era("2008"),
         }
 
     return None
@@ -387,24 +401,33 @@ def try_decode_base64_param(value: str) -> str:
     Try to decode a potentially base64-encoded URL parameter.
     Returns the decoded string if it's valid base64 and looks like meaningful text,
     otherwise returns the original value.
+
+    Handles unpadded ids (``MjAyNg``, ``NDk``) as well as padded ones
+    (``MjAyNg==``): padding is added before decoding, and a candidate is
+    only accepted when re-encoding it reproduces the input (modulo
+    padding), so plain text that merely happens to use base64 characters
+    is returned unchanged.
     """
     import base64 as b64
 
-    # If it looks like plain text, return as-is
-    if re.match(r'^[a-zA-Z0-9_\-./]+$', value) and not value.endswith('='):
+    if not value or not re.match(r'^[A-Za-z0-9_\-+/]+={0,2}$', value):
+        return value
+    # A bare number is already a plain year/id, never an encoding.
+    if value.isdigit():
         return value
 
     try:
-        # Add padding if needed
-        missing_padding = len(value) % 4
-        if missing_padding:
-            padded = value + '=' * (4 - missing_padding)
-        else:
-            padded = value
-        decoded = b64.b64decode(padded).decode('utf-8')
-        # Only return if the decoded value looks like meaningful data
-        if re.match(r'^[a-zA-Z0-9_\-./?=& ]+$', decoded):
-            return decoded
+        stripped = value.rstrip("=")
+        if len(stripped) % 4 == 1:
+            return value  # no valid base64 payload of this length
+        padded = stripped + "=" * (-len(stripped) % 4)
+        decoded = b64.b64decode(padded, validate=True).decode('utf-8')
+        # Only return if the decoded value looks like meaningful data and
+        # round-trips to the input, which rules out accidental decodes of
+        # ordinary words.
+        if decoded != value and re.match(r'^[a-zA-Z0-9_\-./?=& ]+$', decoded):
+            if b64.b64encode(decoded.encode('utf-8')).decode().rstrip("=") == stripped:
+                return decoded
     except Exception:
         pass
 

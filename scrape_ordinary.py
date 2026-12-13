@@ -18,10 +18,10 @@ from datetime import datetime
 from pathlib import Path
 
 import pandas as pd
-from bs4 import BeautifulSoup
 
 from tn_lib import (BASE_URL, GAZATTES_COLUMNS, ISSUES_COLUMNS, b64_year,
-                    listing_url, norm_href, split_issue_text)
+                    find_listing_table, listing_url, make_soup, norm_href,
+                    split_issue_text)
 
 DATA_DIR = "data"
 
@@ -33,8 +33,8 @@ def fetch(session, url, timeout=30):
 
 
 def parse_issue_listing(html):
-    soup = BeautifulSoup(html, "html.parser")
-    table = soup.find("table")
+    soup = make_soup(html)
+    table = find_listing_table(soup, ("Issue No",))
     if not table:
         return []
     issues = []
@@ -58,15 +58,18 @@ def parse_issue_listing(html):
         issues.append({
             "Issue No": issue_no,
             "Issue No and Date": link.get_text(strip=True),
-            "Date": issue_date,
+            # Keep dates as ISO strings everywhere: mixing datetime64 fresh
+            # rows with string rows read back from disk makes pandas concat
+            # produce an object column that pyarrow refuses to write.
+            "Date": issue_date.strftime("%Y-%m-%d"),
             "URL": detail_url,
         })
     return issues
 
 
 def parse_issue_details(html):
-    soup = BeautifulSoup(html, "html.parser")
-    table = soup.find("table")
+    soup = make_soup(html)
+    table = find_listing_table(soup, ("Content",))
     if not table:
         return []
     rows = []
@@ -86,8 +89,23 @@ def parse_issue_details(html):
 def read_existing(path):
     if not path.exists():
         cols = GAZATTES_COLUMNS if "Gazattes_" in path.name else ISSUES_COLUMNS
-        return pd.DataFrame(columns=cols)
-    return pd.read_csv(path, dtype={"Issue": str, "Issue No": str})
+        return pd.DataFrame(columns=cols, dtype=str)
+    # Read every column as text so the frame has the same dtypes as the
+    # freshly scraped one (all strings). CSVs round-tripped through pandas
+    # come back with inferred types (bool/str/datetime), and concat of
+    # mixed types breaks to_parquet.
+    frame = pd.read_csv(path, dtype=str, keep_default_na=False)
+    if "Gazattes_" in path.name:
+        for col in GAZATTES_COLUMNS:
+            if col not in frame.columns:
+                frame[col] = ""
+        frame = frame[GAZATTES_COLUMNS]
+    else:
+        for col in ISSUES_COLUMNS:
+            if col not in frame.columns:
+                frame[col] = ""
+        frame = frame[ISSUES_COLUMNS]
+    return frame
 
 
 def merge_year_frames(existing, fresh, key_cols):
@@ -124,27 +142,27 @@ def main():
         print("No issues parsed from listing — site layout changed or blocked.")
         sys.exit(1)
 
-    issues_df = pd.DataFrame(issues, columns=ISSUES_COLUMNS)
-    issues_df["Date"] = pd.to_datetime(issues_df["Date"])
+    issues_df = pd.DataFrame(issues, columns=ISSUES_COLUMNS, dtype=str)
 
     rows = []
     for i, issue in enumerate(issues, 1):
         detail = parse_issue_details(fetch(session, issue["URL"]))
         for part, content, pdf_url in detail:
             rows.append([part, content, pdf_url,
-                         issue["Date"].strftime("%Y-%m-%d"),
-                         issue["Issue No"], False, "", ""])
+                         issue["Date"],
+                         issue["Issue No"], "False", "", ""])
         print(f"  [{i}/{len(issues)}] issue {issue['Issue No']} "
-              f"({issue['Date'].date()}): {len(detail)} parts")
+              f"({issue['Date']}): {len(detail)} parts")
         time.sleep(args.delay)
 
-    gazattes_df = pd.DataFrame(rows, columns=GAZATTES_COLUMNS)
+    gazattes_df = pd.DataFrame(rows, columns=GAZATTES_COLUMNS, dtype=str)
 
-    years = sorted({d.year for d in issues_df["Date"]})
+    years = sorted({int(d[:4]) for d in issues_df["Date"] if d})
     for year in years:
-        issues_year = issues_df[issues_df["Date"].dt.year == year].copy()
-        gazattes_year = gazattes_df[pd.to_datetime(
-            gazattes_df["Date"], format="%Y-%m-%d").dt.year == year].copy()
+        issues_year = issues_df[
+            issues_df["Date"].str[:4] == str(year)].copy()
+        gazattes_year = gazattes_df[
+            gazattes_df["Date"].str[:4] == str(year)].copy()
 
         issues_path = f"{DATA_DIR}/GazatteIssues_{year}.csv"
         gazattes_path = f"{DATA_DIR}/Gazattes_{year}.csv"

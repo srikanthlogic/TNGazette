@@ -26,6 +26,44 @@ def listing_url(year):
     return f"{BASE_URL}gazette.php?id={b64_year(year)}"
 
 
+def make_soup(content):
+    """Parse HTML with lxml, which repairs the source site's malformed
+    tables; fall back to html.parser only when lxml is unavailable.
+
+    html.parser silently drops rows from the site's unclosed/nested table
+    cells (the reason AGENTS.md mandates lxml), so every listing parser
+    must go through here rather than calling BeautifulSoup directly.
+    """
+    from bs4 import BeautifulSoup
+
+    try:
+        return BeautifulSoup(content, "lxml")
+    except Exception:
+        return BeautifulSoup(content, "html.parser")
+
+
+def find_listing_table(soup, required=()):
+    """Return the table whose header row contains all `required` labels.
+
+    Listing pages may wrap the real table in a layout table (whose rows
+    include the nested table's rows), so ``soup.find("table")`` is not
+    reliable: the first table is sometimes the wrapper. Falls back to the
+    table with the most rows, then the first table.
+    """
+    tables = soup.find_all("table")
+    if not tables:
+        return None
+    if required:
+        for table in tables:
+            rows = table.find_all("tr")
+            if len(rows) < 1:
+                continue
+            header = rows[0].get_text(" ", strip=True).lower()
+            if all(label.lower() in header for label in required):
+                return table
+    return max(tables, key=lambda t: len(t.find_all("tr")))
+
+
 def norm_href(href):
     """Normalize a PDF/list link href from the redesigned site to an absolute URL.
 
