@@ -28,9 +28,12 @@ CACHE = Path("/tmp/opencode/cdx")
 def norm(u):
     if not u:
         return ""
+    from urllib.parse import unquote
     u = re.sub(r"^https?://", "", u.strip())
     u = re.sub(r"^www\.", "", u)
-    return u.split("?", 1)[0].lower()
+    # CDX canonicalizes %28/%29/%20 in urlkeys; decode both sides so older
+    # encoded-paren URLs (e.g. 139-Ex-III%201%28b%29.pdf) still match.
+    return unquote(u.split("?", 1)[0]).lower()
 
 
 def fetch_prefix(prefix, cache_name):
