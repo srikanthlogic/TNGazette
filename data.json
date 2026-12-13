@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T18:42:54.921142+00:00",
+  "generated_at": "2026-12-13T01:48:15.578054+00:00",
   "repo": "srikanthlogic/TNGazette",
   "branch": "main",
   "stats": {
@@ -485,6 +485,12 @@
     ],
     "recent_commits": [
       {
+        "date": "2026-12-13",
+        "author": "TNGazette Bot",
+        "subject": "embeddings: semantic search mode + issuer similarity (document & department vectors)",
+        "sha": "ed006fb2"
+      },
+      {
         "date": "2026-12-12",
         "author": "TNGazette Bot",
         "subject": "site: merge org docs pages (overview/data/archives/about/daily) into one Pages site",
@@ -549,16 +555,10 @@
         "author": "TNGazette Bot",
         "subject": "video: animate real typing into the actual search input (both cuts)",
         "sha": "a1c5724b"
-      },
-      {
-        "date": "2026-12-12",
-        "author": "TNGazette Bot",
-        "subject": "video: replace mocked search bar with real site search UI captures",
-        "sha": "681d4c50"
       }
     ],
     "contributors": {
-      "TNGazette Bot": 24,
+      "TNGazette Bot": 25,
       "Srikanth L": 22,
       "srikanthlogic": 8,
       "Srikanth": 4,
@@ -573,8 +573,30 @@
       "conclusion": null,
       "event": "push",
       "branch": "main",
+      "created_at": "2026-12-13T01:47:39Z",
+      "duration_min": 0.1,
+      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/49052958889",
+      "run_number": 14
+    },
+    {
+      "name": "pages build and deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "dynamic",
+      "branch": "gh-pages",
+      "created_at": "2026-12-12T18:42:58Z",
+      "duration_min": 0.5,
+      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/49011659689",
+      "run_number": 18
+    },
+    {
+      "name": "Deploy GitHub Pages",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "push",
+      "branch": "main",
       "created_at": "2026-12-12T18:42:20Z",
-      "duration_min": 0.0,
+      "duration_min": 0.7,
       "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/49011592985",
       "run_number": 13
     },
@@ -874,28 +896,6 @@
       "duration_min": 0.4,
       "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/48975830059",
       "run_number": 6
-    },
-    {
-      "name": "Deploy GitHub Pages",
-      "status": "completed",
-      "conclusion": "success",
-      "event": "push",
-      "branch": "main",
-      "created_at": "2026-12-12T12:45:08Z",
-      "duration_min": 0.3,
-      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/48975796121",
-      "run_number": 3
-    },
-    {
-      "name": "pages build and deployment",
-      "status": "completed",
-      "conclusion": "success",
-      "event": "dynamic",
-      "branch": "gh-pages",
-      "created_at": "2026-12-12T12:32:56Z",
-      "duration_min": 0.5,
-      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/48974657793",
-      "run_number": 5
     }
   ],
   "artifacts": [
@@ -975,6 +975,11 @@
   "source_site": {
     "online": true,
     "detail": "HTTP 200 at build time"
+  },
+  "embeddings": {
+    "documents": 20348,
+    "issuers": 200,
+    "embeddings_bytes": 5209088
   },
   "landing": {
     "samples": [
