@@ -1,12 +1,12 @@
 {
   "catalog_jsonl_gz": {
-    "bytes": 1982621,
+    "bytes": 1983726,
     "file": "artifacts/catalog.jsonl.gz",
-    "sha256": "418f0c4e2b476e26510bd8e0cf0ab453f5283237b54153a2802cbbd850896a35",
-    "uncompressed_bytes": 16645287
+    "sha256": "a9fe80de7fe629169af04925c9a3e940610a1f7520fd57776130e39f04646c7e",
+    "uncompressed_bytes": 16660433
   },
-  "db_sha256": "31d4ada252f7bb84e94552a0544d5c9175454462fe445f3ab9bf507bd3feb156",
-  "generated_at": "2026-12-13T12:45:23.942230+00:00",
+  "db_sha256": "f452da5c5341c51b34c9a78172f18197a8fc8ad118cd4d280ec53dbae3cfbe74",
+  "generated_at": "2026-12-13T14:42:27.662756+00:00",
   "notes": "One row per notification/entry; never dedupe by URL. Gazette subject is a content excerpt. reachable = live (HTTP 200) or Wayback-backed. No PDF text is included — links + metadata only.",
   "schema_version": 1,
   "totals": {
@@ -184,14 +184,14 @@
       "unreachable": 25
     },
     "2023": {
-      "bytes": 917197,
+      "bytes": 932343,
       "distinct_pdfs": 899,
       "entries": 1162,
       "extraordinary": 689,
       "file": "catalog/2023.json",
       "gazettes": 473,
       "reachable": 1125,
-      "sha256": "8920e5f44f5178ddb48fe76aa39d2dda45b94a8fb7e3eeafd837a08b519e65f5",
+      "sha256": "5d170466f80660e67fe7f429a33e5ea855197d410ae3834c2128e1d560011715",
       "unreachable": 37
     },
     "2024": {
