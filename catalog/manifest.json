@@ -6,7 +6,7 @@
     "uncompressed_bytes": 16456287
   },
   "db_sha256": "9f33a15d6de4251c756ecf624827caa535f5a0984723b85709fedf956672fa30",
-  "generated_at": "2026-12-13T05:27:03.579163+00:00",
+  "generated_at": "2026-12-13T05:59:29.818049+00:00",
   "notes": "One row per notification/entry; never dedupe by URL. Gazette subject is a content excerpt. reachable = live (HTTP 200) or Wayback-backed. No PDF text is included — links + metadata only.",
   "schema_version": 1,
   "totals": {
