@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T02:43:21.025475+00:00",
+  "generated_at": "2026-12-13T04:11:03.739683+00:00",
   "repo": "srikanthlogic/TNGazette",
   "branch": "main",
   "stats": {
@@ -487,6 +487,24 @@
       {
         "date": "2026-12-13",
         "author": "TNGazette Bot",
+        "subject": "feat(ux): drawers, tooltip popovers, and collapsed sections",
+        "sha": "f0e06002"
+      },
+      {
+        "date": "2026-12-13",
+        "author": "TNGazette Bot",
+        "subject": "fix(responsive): mobile audit fixes across site pages",
+        "sha": "596195bb"
+      },
+      {
+        "date": "2026-12-13",
+        "author": "TNGazette Bot",
+        "subject": "style(goal): redesign with frontend-design skill",
+        "sha": "6bdb5ea9"
+      },
+      {
+        "date": "2026-12-13",
+        "author": "TNGazette Bot",
         "subject": "feat: goal prompt builder, agent catalog index, and about page",
         "sha": "ff56217b"
       },
@@ -537,28 +555,10 @@
         "author": "TNGazette Bot",
         "subject": "site: prominent top language toggle + cache-busted CSS/JS per deploy",
         "sha": "5722c27a"
-      },
-      {
-        "date": "2026-12-12",
-        "author": "TNGazette Bot",
-        "subject": "search: Tamil query expansion via EN-equivalent dictionary (OR per token, substring stems)",
-        "sha": "5384b429"
-      },
-      {
-        "date": "2026-12-12",
-        "author": "TNGazette Bot",
-        "subject": "video(ta): use Tamil site captures (hero, search, browse) in Tamil film",
-        "sha": "abc99c2e"
-      },
-      {
-        "date": "2026-12-12",
-        "author": "TNGazette Bot",
-        "subject": "site: bilingual EN/TA landing + AEO discovery files (llms.txt, robots, sitemap, security.txt, JSON-LD)",
-        "sha": "aff84bec"
       }
     ],
     "contributors": {
-      "TNGazette Bot": 27,
+      "TNGazette Bot": 30,
       "Srikanth L": 22,
       "srikanthlogic": 8,
       "Srikanth": 4,
@@ -573,8 +573,30 @@
       "conclusion": null,
       "event": "push",
       "branch": "main",
-      "created_at": "2026-12-13T02:42:38Z",
+      "created_at": "2026-12-13T04:10:33Z",
       "duration_min": 0.1,
+      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/49065260933",
+      "run_number": 17
+    },
+    {
+      "name": "pages build and deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "dynamic",
+      "branch": "gh-pages",
+      "created_at": "2026-12-13T02:43:28Z",
+      "duration_min": 0.5,
+      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/49057816631",
+      "run_number": 21
+    },
+    {
+      "name": "Deploy GitHub Pages",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "push",
+      "branch": "main",
+      "created_at": "2026-12-13T02:42:38Z",
+      "duration_min": 0.9,
       "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/49057747958",
       "run_number": 16
     },
@@ -874,28 +896,6 @@
       "duration_min": 0.5,
       "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/48981320529",
       "run_number": 6
-    },
-    {
-      "name": "pages build and deployment",
-      "status": "completed",
-      "conclusion": "success",
-      "event": "dynamic",
-      "branch": "gh-pages",
-      "created_at": "2026-12-12T13:41:22Z",
-      "duration_min": 0.7,
-      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/48981085186",
-      "run_number": 8
-    },
-    {
-      "name": "Deploy GitHub Pages",
-      "status": "completed",
-      "conclusion": "success",
-      "event": "push",
-      "branch": "main",
-      "created_at": "2026-12-12T13:40:46Z",
-      "duration_min": 0.7,
-      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/48981027330",
-      "run_number": 5
     }
   ],
   "artifacts": [
@@ -1057,7 +1057,7 @@
   ],
   "catalog": {
     "schema_version": 1,
-    "generated_at": "2026-12-13T02:43:20.181666+00:00",
+    "generated_at": "2026-12-13T04:11:03.242120+00:00",
     "db_sha256": "9f33a15d6de4251c756ecf624827caa535f5a0984723b85709fedf956672fa30",
     "totals": {
       "entries": 20348,
