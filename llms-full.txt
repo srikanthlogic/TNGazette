@@ -37,5 +37,7 @@ http_status: 200 = live on source, 404 = dead at source, -1 = source unreachable
 - How many documents? 20,348 entries, 16,449 distinct PDFs, 19 years.
 - How do I search? Homepage search box (by name, place, department, issue or keyword), year filter, or deep links like https://srikanthlogic.github.io/TNGazette/?q=land+acquisition
 - How do I download? SQLite DB and CSVs under https://srikanthlogic.github.io/TNGazette/artifacts/ ; see llms.txt.
+- How do I get an AI agent to research a question? Use the goal-prompt builder at https://srikanthlogic.github.io/TNGazette/goal.html (deep link ?g=...&from=YYYY&to=YYYY&lang=ta), or fetch artifacts/catalog.jsonl.gz and filter it yourself. Prompts are in English; the answer language (including Tamil) is a prompt setting.
+- What can the prompt builder not do? It ships links + metadata only — no PDF text. Place/survey details require opening PDFs; unreachable rows are gaps, not proof of non-publication; plain chat without browsing/code execution is lossy. See https://srikanthlogic.github.io/TNGazette/goal.html and https://srikanthlogic.github.io/TNGazette/about.html.
 - Is it official? No — independent preservation project; documents are published by the Government of Tamil Nadu.
 - How do I cite? DOI 10.5281/zenodo.7855631 (https://doi.org/10.5281/zenodo.7855631).
