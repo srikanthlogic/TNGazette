@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T05:59:30.515302+00:00",
+  "generated_at": "2026-12-13T07:49:06.703180+00:00",
   "repo": "srikanthlogic/TNGazette",
   "branch": "main",
   "stats": {
@@ -9,7 +9,7 @@
       "dead404": 434,
       "unchecked": 0,
       "other": 0,
-      "wayback": 9175,
+      "wayback": 10188,
       "reachable": 12058,
       "distinct_urls": 8302,
       "last_checked": "2026-12-12T12:52:11.885509+00:00"
@@ -20,7 +20,7 @@
       "dead404": 66,
       "unchecked": 0,
       "other": 4,
-      "wayback": 6469,
+      "wayback": 6872,
       "reachable": 8141,
       "distinct_urls": 8147,
       "last_checked": "2026-12-12T12:52:15.228780+00:00"
@@ -44,7 +44,7 @@
         "dead404": 0,
         "unchecked": 0,
         "other": 0,
-        "wayback": 471,
+        "wayback": 492,
         "reachable": 493
       },
       {
@@ -54,7 +54,7 @@
         "dead404": 4,
         "unchecked": 0,
         "other": 0,
-        "wayback": 579,
+        "wayback": 618,
         "reachable": 634
       },
       {
@@ -64,7 +64,7 @@
         "dead404": 16,
         "unchecked": 0,
         "other": 0,
-        "wayback": 726,
+        "wayback": 772,
         "reachable": 783
       },
       {
@@ -74,7 +74,7 @@
         "dead404": 3,
         "unchecked": 0,
         "other": 0,
-        "wayback": 614,
+        "wayback": 687,
         "reachable": 687
       },
       {
@@ -94,7 +94,7 @@
         "dead404": 64,
         "unchecked": 0,
         "other": 0,
-        "wayback": 456,
+        "wayback": 465,
         "reachable": 468
       },
       {
@@ -114,7 +114,7 @@
         "dead404": 23,
         "unchecked": 0,
         "other": 0,
-        "wayback": 424,
+        "wayback": 443,
         "reachable": 446
       },
       {
@@ -124,7 +124,7 @@
         "dead404": 14,
         "unchecked": 0,
         "other": 0,
-        "wayback": 738,
+        "wayback": 777,
         "reachable": 777
       },
       {
@@ -134,7 +134,7 @@
         "dead404": 10,
         "unchecked": 0,
         "other": 0,
-        "wayback": 705,
+        "wayback": 737,
         "reachable": 762
       },
       {
@@ -154,7 +154,7 @@
         "dead404": 22,
         "unchecked": 0,
         "other": 0,
-        "wayback": 847,
+        "wayback": 892,
         "reachable": 893
       },
       {
@@ -164,7 +164,7 @@
         "dead404": 17,
         "unchecked": 0,
         "other": 0,
-        "wayback": 790,
+        "wayback": 835,
         "reachable": 835
       },
       {
@@ -174,7 +174,7 @@
         "dead404": 25,
         "unchecked": 0,
         "other": 0,
-        "wayback": 958,
+        "wayback": 1006,
         "reachable": 1006
       },
       {
@@ -184,7 +184,7 @@
         "dead404": 30,
         "unchecked": 0,
         "other": 0,
-        "wayback": 214,
+        "wayback": 550,
         "reachable": 659
       },
       {
@@ -194,7 +194,7 @@
         "dead404": 1,
         "unchecked": 0,
         "other": 0,
-        "wayback": 0,
+        "wayback": 245,
         "reachable": 505
       },
       {
@@ -204,7 +204,7 @@
         "dead404": 0,
         "unchecked": 0,
         "other": 0,
-        "wayback": 0,
+        "wayback": 3,
         "reachable": 878
       },
       {
@@ -214,7 +214,7 @@
         "dead404": 0,
         "unchecked": 0,
         "other": 0,
-        "wayback": 0,
+        "wayback": 13,
         "reachable": 516
       }
     ],
@@ -376,7 +376,7 @@
         "dead404": 7,
         "unchecked": 0,
         "other": 0,
-        "wayback": 90,
+        "wayback": 393,
         "reachable": 466
       },
       {
@@ -386,7 +386,7 @@
         "dead404": 0,
         "unchecked": 0,
         "other": 0,
-        "wayback": 0,
+        "wayback": 27,
         "reachable": 420
       },
       {
@@ -396,7 +396,7 @@
         "dead404": 0,
         "unchecked": 0,
         "other": 0,
-        "wayback": 0,
+        "wayback": 1,
         "reachable": 464
       },
       {
@@ -406,7 +406,7 @@
         "dead404": 0,
         "unchecked": 0,
         "other": 0,
-        "wayback": 0,
+        "wayback": 72,
         "reachable": 406
       }
     ],
@@ -487,6 +487,30 @@
       {
         "date": "2026-12-13",
         "author": "TNGazette Bot",
+        "subject": "data: backfill encoded-paren older URLs from CDX (108 rows)",
+        "sha": "12a7b202"
+      },
+      {
+        "date": "2026-12-13",
+        "author": "TNGazette Bot",
+        "subject": "data: backfill wayback_url from CDX (1308 rows)",
+        "sha": "b2d249cf"
+      },
+      {
+        "date": "2026-12-13",
+        "author": "TNGazette Bot",
+        "subject": "feat(go): G.O. index from gazette notifications + search page",
+        "sha": "66052156"
+      },
+      {
+        "date": "2026-12-13",
+        "author": "TNGazette Bot",
+        "subject": "eval+fix(goal): df-filtered keyword scope, CDX + secondary-source lanes",
+        "sha": "ecc33bb3"
+      },
+      {
+        "date": "2026-12-13",
+        "author": "TNGazette Bot",
         "subject": "feat(embeddings): all issuers exposed + explorer",
         "sha": "193cea2e"
       },
@@ -531,34 +555,10 @@
         "author": "TNGazette Bot",
         "subject": "feat: goal prompt builder, agent catalog index, and about page",
         "sha": "ff56217b"
-      },
-      {
-        "date": "2026-12-13",
-        "author": "TNGazette Bot",
-        "subject": "build: lazy embeddings import (site builds even without numpy)",
-        "sha": "52496288"
-      },
-      {
-        "date": "2026-12-13",
-        "author": "TNGazette Bot",
-        "subject": "embeddings: semantic search mode + issuer similarity (document & department vectors)",
-        "sha": "ed006fb2"
-      },
-      {
-        "date": "2026-12-12",
-        "author": "TNGazette Bot",
-        "subject": "site: merge org docs pages (overview/data/archives/about/daily) into one Pages site",
-        "sha": "5852dacd"
-      },
-      {
-        "date": "2026-12-12",
-        "author": "TNGazette Bot",
-        "subject": "ci: install requirements in datasette check (scraper init needs requests/bs4/lxml)",
-        "sha": "eb343c8d"
       }
     ],
     "contributors": {
-      "TNGazette Bot": 34,
+      "TNGazette Bot": 38,
       "Srikanth L": 22,
       "srikanthlogic": 8,
       "Srikanth": 4,
@@ -573,8 +573,41 @@
       "conclusion": null,
       "event": "push",
       "branch": "main",
-      "created_at": "2026-12-13T05:58:55Z",
+      "created_at": "2026-12-13T07:48:37Z",
+      "duration_min": 0.0,
+      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/49083721950",
+      "run_number": 20
+    },
+    {
+      "name": "Datasette check",
+      "status": "in_progress",
+      "conclusion": null,
+      "event": "push",
+      "branch": "main",
+      "created_at": "2026-12-13T07:48:37Z",
       "duration_min": 0.1,
+      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/49083721934",
+      "run_number": 6
+    },
+    {
+      "name": "pages build and deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "dynamic",
+      "branch": "gh-pages",
+      "created_at": "2026-12-13T05:59:35Z",
+      "duration_min": 0.5,
+      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/49074345523",
+      "run_number": 24
+    },
+    {
+      "name": "Deploy GitHub Pages",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "push",
+      "branch": "main",
+      "created_at": "2026-12-13T05:58:55Z",
+      "duration_min": 0.7,
       "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/49074295314",
       "run_number": 19
     },
@@ -863,39 +896,6 @@
       "duration_min": 0.4,
       "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/48997090909",
       "run_number": 9
-    },
-    {
-      "name": "pages build and deployment",
-      "status": "completed",
-      "conclusion": "success",
-      "event": "dynamic",
-      "branch": "gh-pages",
-      "created_at": "2026-12-12T15:58:51Z",
-      "duration_min": 0.5,
-      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/48994665148",
-      "run_number": 11
-    },
-    {
-      "name": "Deploy GitHub Pages",
-      "status": "completed",
-      "conclusion": "success",
-      "event": "push",
-      "branch": "main",
-      "created_at": "2026-12-12T15:58:28Z",
-      "duration_min": 0.4,
-      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/48994629016",
-      "run_number": 8
-    },
-    {
-      "name": "pages build and deployment",
-      "status": "completed",
-      "conclusion": "success",
-      "event": "dynamic",
-      "branch": "gh-pages",
-      "created_at": "2026-12-12T14:31:37Z",
-      "duration_min": 0.7,
-      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/48985931798",
-      "run_number": 10
     }
   ],
   "artifacts": [
@@ -903,26 +903,26 @@
       "file": "tngazette.db",
       "size_bytes": 21491712,
       "size": "20.5 MB",
-      "sha256": "9f33a15d6de4251c756ecf624827caa535f5a0984723b85709fedf956672fa30",
-      "modified_in_git": "2026-12-12",
+      "sha256": "31d4ada252f7bb84e94552a0544d5c9175454462fe445f3ab9bf507bd3feb156",
+      "modified_in_git": "2026-12-13",
       "url": "artifacts/tngazette.db",
       "kind": "SQLite DB"
     },
     {
       "file": "ExtraOrdinaryGazattes.csv",
-      "size_bytes": 7005600,
-      "size": "6.7 MB",
-      "sha256": "0225bc40858bb5e28ab31dfdb6e52178d0aa827e82db3fccfb50a72c7c785971",
-      "modified_in_git": "2026-12-12",
+      "size_bytes": 7156828,
+      "size": "6.8 MB",
+      "sha256": "48580f5b63d02b4511c031ad584af1a9439fab0546984d51dd785e7177a1487d",
+      "modified_in_git": "2026-12-13",
       "url": "artifacts/ExtraOrdinaryGazattes.csv",
       "kind": "CSV export"
     },
     {
       "file": "Gazattes.csv",
-      "size_bytes": 4896042,
+      "size_bytes": 4949358,
       "size": "4.7 MB",
-      "sha256": "334bd2e1f6485e67630b26d4e66ef91bcbaafb19b3951fcd20632d752915cfbb",
-      "modified_in_git": "2026-12-12",
+      "sha256": "f6e481a4fb7ba08056176b5f0b442d8ba75d2f70fb8c849dadfc623cacf0f179",
+      "modified_in_git": "2026-12-13",
       "url": "artifacts/Gazattes.csv",
       "kind": "CSV export"
     },
@@ -973,12 +973,21 @@
     },
     {
       "file": "catalog.jsonl.gz",
-      "size_bytes": 1963283,
+      "size_bytes": 1982621,
       "size": "1.9 MB",
-      "sha256": "4d39603f5beb26c9b959bf1c5b8a7d20884fcd01fb2811164d60652308d0463a",
+      "sha256": "418f0c4e2b476e26510bd8e0cf0ab453f5283237b54153a2802cbbd850896a35",
       "modified_in_git": null,
       "url": "artifacts/catalog.jsonl.gz",
       "kind": "JSONL (gzip) catalog"
+    },
+    {
+      "file": "go/index.json",
+      "size_bytes": 5327144,
+      "size": "5.1 MB",
+      "sha256": "c28b36a9878ea1c00c43e932c44021e4a2ca1f07226bec5725320a346461a9a1",
+      "modified_in_git": null,
+      "url": "go/index.json",
+      "kind": "G.O. index (JSON)"
     }
   ],
   "source_site": {
@@ -1057,8 +1066,8 @@
   ],
   "catalog": {
     "schema_version": 1,
-    "generated_at": "2026-12-13T05:59:29.818049+00:00",
-    "db_sha256": "9f33a15d6de4251c756ecf624827caa535f5a0984723b85709fedf956672fa30",
+    "generated_at": "2026-12-13T07:49:05.954166+00:00",
+    "db_sha256": "31d4ada252f7bb84e94552a0544d5c9175454462fe445f3ab9bf507bd3feb156",
     "totals": {
       "entries": 20348,
       "extraordinary": 12165,
@@ -1087,8 +1096,8 @@
         "unreachable": 0,
         "distinct_pdfs": 868,
         "file": "catalog/2009.json",
-        "bytes": 794496,
-        "sha256": "c3855f0590d53da33cc4c2564a0aba237276bad2d073be4c9a44a1331b34962a"
+        "bytes": 797311,
+        "sha256": "bd0fc0bd4c6aa8f4043b47c1e0804a3e5b41c4b012fb7c9e156bd9aa95af3ed9"
       },
       "2010": {
         "entries": 1111,
@@ -1098,8 +1107,8 @@
         "unreachable": 15,
         "distinct_pdfs": 863,
         "file": "catalog/2010.json",
-        "bytes": 877558,
-        "sha256": "b39489e7afa946a489e41ba8b3e992e377b028e847939de7c94c39323b906bce"
+        "bytes": 882835,
+        "sha256": "592a2c6b344f8e47de9124555f11cd7adabe2a1acda97eb03b51f6c784898011"
       },
       "2011": {
         "entries": 1221,
@@ -1109,8 +1118,8 @@
         "unreachable": 23,
         "distinct_pdfs": 904,
         "file": "catalog/2011.json",
-        "bytes": 980323,
-        "sha256": "16dd1193f9393561b795d7224bfcf0e31153653fc91fc2f50041b518baa3d928"
+        "bytes": 986423,
+        "sha256": "5f3c700726845a72afbe6c5251957ec86e638d11f83f9769cd42563486af765a"
       },
       "2012": {
         "entries": 1124,
@@ -1120,8 +1129,8 @@
         "unreachable": 7,
         "distinct_pdfs": 792,
         "file": "catalog/2012.json",
-        "bytes": 885363,
-        "sha256": "745fb4ef412adfb737c217d995f8b25b50a56f190ebe0583d74369326e49a4f8"
+        "bytes": 895295,
+        "sha256": "adce9fd322659289b638e6fc80be357891610a7f88834e588db65934b8a8a394"
       },
       "2013": {
         "entries": 1093,
@@ -1142,8 +1151,8 @@
         "unreachable": 5,
         "distinct_pdfs": 690,
         "file": "catalog/2014.json",
-        "bytes": 714638,
-        "sha256": "6122db223a8fbcf4c870b23a004e2b6d587f80fe6bd040491f40350a9f7e08d6"
+        "bytes": 715845,
+        "sha256": "fca767ea884f18255135af26d73b7079f420117bc01944fb9b04a018a6d9ba28"
       },
       "2015": {
         "entries": 752,
@@ -1164,8 +1173,8 @@
         "unreachable": 2,
         "distinct_pdfs": 740,
         "file": "catalog/2016.json",
-        "bytes": 704174,
-        "sha256": "5d54ed0021e6fce5debebc3ccccb4501344b49a6ed7771b64f7e33270a524927"
+        "bytes": 706707,
+        "sha256": "fb60bb6f9084189bd23050a851b163182fc6b5596fe054bbe5709fd665b86f5f"
       },
       "2017": {
         "entries": 1286,
@@ -1175,8 +1184,8 @@
         "unreachable": 1,
         "distinct_pdfs": 948,
         "file": "catalog/2017.json",
-        "bytes": 1023544,
-        "sha256": "c176acdb4acbc03831bd32fdda6dbfe8a4a42114e032888ecdf60555f936caeb"
+        "bytes": 1028728,
+        "sha256": "d6c524153e02a57f63beda14526429b44807097bf16a8eb04f2dcfb799165e8f"
       },
       "2018": {
         "entries": 1276,
@@ -1186,8 +1195,8 @@
         "unreachable": 5,
         "distinct_pdfs": 949,
         "file": "catalog/2018.json",
-        "bytes": 1039030,
-        "sha256": "3c69901df57db91e65c1c0be11b9da98c29d4f12d5b8f9c838c699f75caeefd0"
+        "bytes": 1043299,
+        "sha256": "a9745e00b1f35bcdc0b9e4fe96c2fd9c90e6bb78a91b3cb345880f092df208e2"
       },
       "2019": {
         "entries": 1158,
@@ -1208,8 +1217,8 @@
         "unreachable": 8,
         "distinct_pdfs": 944,
         "file": "catalog/2020.json",
-        "bytes": 1067404,
-        "sha256": "7f0a2a36801e6c74b7dfe53d74f3ecd60483daa332246f0d920deee3e28728ad"
+        "bytes": 1073370,
+        "sha256": "e79a0cc81e46aa18169fdf609a728e3779f503c312a683db1328e36460a701e7"
       },
       "2021": {
         "entries": 1260,
@@ -1219,8 +1228,8 @@
         "unreachable": 1,
         "distinct_pdfs": 1070,
         "file": "catalog/2021.json",
-        "bytes": 1066227,
-        "sha256": "6b0bb035aaa53f6dfd0782412bac3474364f12a6f5687421b1dd11d0e48f47eb"
+        "bytes": 1072213,
+        "sha256": "eb78dcced7495e090cabaf136ec5cb75cfe8389d7555127bfebd2e4fed815f6a"
       },
       "2022": {
         "entries": 1490,
@@ -1230,8 +1239,8 @@
         "unreachable": 25,
         "distinct_pdfs": 1053,
         "file": "catalog/2022.json",
-        "bytes": 1330676,
-        "sha256": "8676027566f5653bd0316fad615f8c94813de4530e6476c3a9d182dfda92fdc5"
+        "bytes": 1337062,
+        "sha256": "dd852d67a704b03118d230ce1fff603330913dbd7fe3b816a79024adb2eb1b42"
       },
       "2023": {
         "entries": 1162,
@@ -1241,8 +1250,8 @@
         "unreachable": 37,
         "distinct_pdfs": 899,
         "file": "catalog/2023.json",
-        "bytes": 831870,
-        "sha256": "e3075547cea06ae5a12f9f3d50eb14f36ff87f2c276db7babdd8022fda19015e"
+        "bytes": 917197,
+        "sha256": "8920e5f44f5178ddb48fe76aa39d2dda45b94a8fb7e3eeafd837a08b519e65f5"
       },
       "2024": {
         "entries": 926,
@@ -1252,8 +1261,8 @@
         "unreachable": 1,
         "distinct_pdfs": 855,
         "file": "catalog/2024.json",
-        "bytes": 707299,
-        "sha256": "41a8e4cd40064c7b11f8796222bad405e8176dc5404ef3e74bf382e14020f038"
+        "bytes": 743418,
+        "sha256": "58c43fe156eeec11163eaa63b5fdeb597fc0a10d8629c67e6dc99589e194a955"
       },
       "2025": {
         "entries": 1342,
@@ -1263,8 +1272,8 @@
         "unreachable": 0,
         "distinct_pdfs": 1333,
         "file": "catalog/2025.json",
-        "bytes": 1141759,
-        "sha256": "c7343d4d99ff7f58b1aa1998c2dedb3e8d6f4b6e00c46e63fe223dddd1db1725"
+        "bytes": 1142304,
+        "sha256": "004c56d2b0851eeae52bbba7db5be4cdef859670926dead2eee1b6045c4bf729"
       },
       "2026": {
         "entries": 922,
@@ -1274,16 +1283,54 @@
         "unreachable": 0,
         "distinct_pdfs": 920,
         "file": "catalog/2026.json",
-        "bytes": 771752,
-        "sha256": "2e96e880b51d183391d404274c42d6d67baa6cd0ed25ac6c8a21203e8a59a19e"
+        "bytes": 783106,
+        "sha256": "6d7a493b26cef2ab6fa8fde202a9f006fcb279482e87d10609f5739637409a3f"
       }
     },
     "catalog_jsonl_gz": {
       "file": "artifacts/catalog.jsonl.gz",
-      "bytes": 1963283,
-      "sha256": "4d39603f5beb26c9b959bf1c5b8a7d20884fcd01fb2811164d60652308d0463a",
-      "uncompressed_bytes": 16456287
+      "bytes": 1982621,
+      "sha256": "418f0c4e2b476e26510bd8e0cf0ab453f5283237b54153a2802cbbd850896a35",
+      "uncompressed_bytes": 16645287
     },
     "notes": "One row per notification/entry; never dedupe by URL. Gazette subject is a content excerpt. reachable = live (HTTP 200) or Wayback-backed. No PDF text is included \u2014 links + metadata only."
+  },
+  "go_index": {
+    "schema_version": 1,
+    "generated_at": "2026-12-13T07:49:06.530964+00:00",
+    "db_sha256": "31d4ada252f7bb84e94552a0544d5c9175454462fe445f3ab9bf507bd3feb156",
+    "totals": {
+      "go_entries": 7031,
+      "references": 7255,
+      "rows_scanned": 7035,
+      "rows_parsed": 6925,
+      "parse_rate": 0.9844
+    },
+    "years": {
+      "2000": 1,
+      "2008": 21,
+      "2009": 233,
+      "2010": 333,
+      "2011": 451,
+      "2012": 394,
+      "2013": 408,
+      "2014": 272,
+      "2015": 131,
+      "2016": 221,
+      "2017": 436,
+      "2018": 536,
+      "2019": 410,
+      "2020": 607,
+      "2021": 476,
+      "2022": 537,
+      "2023": 270,
+      "2024": 214,
+      "2025": 750,
+      "2026": 330
+    },
+    "file": "go/index.json",
+    "bytes": 5327144,
+    "sha256": "c28b36a9878ea1c00c43e932c44021e4a2ca1f07226bec5725320a346461a9a1",
+    "notes": "G.O.s published in the gazette, parsed from notification references. Not a complete tn.gov.in G.O. archive. Always verify in the linked PDF."
   }
 }
