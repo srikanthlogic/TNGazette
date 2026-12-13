@@ -77,7 +77,8 @@
     '\u0BB5\u0BBF\u0BAA\u0BA4\u0BCD\u0BA4\u0BC1': ['accident'], '\u0BB5\u0BC6\u0BB3\u0BCD\u0BB3\u0BAE\u0BCD': ['flood'],
     '\u0BAE\u0BB4\u0BC8': ['rain'], '\u0BAA\u0BC1\u0BAF\u0BB2\u0BCD': ['cyclone', 'storm'],
     '\u0B9A\u0B9F\u0BCD\u0B9F\u0BAE\u0BCD': ['law'], '\u0B9A\u0B9F\u0BCD\u0B9F\u0BAE\u0BCD\u0BA9\u0BCD\u0BB1': ['law'],
-    'nilam': ['land'], 'peyar': ['name'], 'kayagapaduthal': ['acquisition']
+    'nilam': ['land'], 'peyar': ['name'], 'kayagapaduthal': ['acquisition'],
+    '\u0B9F\u0BC6\u0BA3\u0BCD\u0B9F\u0BB0\u0BCD': ['tender']
   };
   function queryGroups(q) {
     return q.split(/\s+/).filter(Boolean).map(function (tok) {

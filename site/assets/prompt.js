@@ -32,7 +32,8 @@
     'நீதிமன்ற': ['court'], 'சாலை': ['road'], 'பாலம்': ['bridge'],
     'நியமனம்': ['appointment'], 'தேர்தல்': ['election'],
     'சட்டம்': ['act', 'law'], 'விதி': ['rule'],
-    'nilam': ['land'], 'peyar': ['name'], 'kayagapaduthal': ['acquisition']
+    'nilam': ['land'], 'peyar': ['name'], 'kayagapaduthal': ['acquisition'],
+    'டெண்டர்': ['tender']
   };
 
   /* Recognisable goal classes. Eval (scripts/eval_prompts.py) showed AND-ing
@@ -52,8 +53,11 @@
     { id: 'tender', label: 'tenders',
       goal: function (g) { return /\btender/.test(g.toLowerCase()); },
       row: function (h) { return /\btender/.test(h); } },
+    { id: 'auction', label: 'auctions',
+      goal: function (g) { return /\bauction/i.test(g); },
+      row: function (h) { return /\bauction/.test(h); } },
     { id: 'appointment', label: 'appointments & transfers',
-      goal: function (g) { return /appoint|transfer|posting|promotion/i.test(g); },
+      goal: function (g) { return /appoint|transfer|posting|promotion/i.test(g) || /நியமன/.test(g); },
       row: function (h) { return /appoint|transfer|posting|promotion/.test(h); } },
     { id: 'court', label: 'court notifications',
       goal: function (g) { return /\bcourt|tribunal/i.test(g) || /நீதிமன்ற/.test(g); },
@@ -65,10 +69,10 @@
       goal: function (g) { return /\bbills?\b/i.test(g); },
       row: function (h) { return /\bbills?\b/.test(h); } },
     { id: 'acts', label: 'Acts & Ordinances',
-      goal: function (g) { return /\bacts?\b|\border?dinance/i.test(g) || /சட்டம்/.test(g); },
+      goal: function (g) { return /\bacts?\b|\bordinances?\b/i.test(g) || /சட்ட/.test(g); },
       row: function (h) { return /\bacts?\b|ordinance/.test(h); } },
     { id: 'government-order', label: 'government orders',
-      goal: function (g) { return /\bG\.?O\.?\b/i.test(g) || /government order/i.test(g); },
+      goal: function (g) { return /\bG\.?O\.?\b/i.test(g) || /government order/i.test(g) || /அரசாணை/.test(g); },
       row: function (h) { return /g\.o\./.test(h); } },
     { id: 'rules', label: 'statutory rules & regulations',
       goal: function (g) { return /\brules?\b|regulation/i.test(g); },
@@ -108,12 +112,24 @@
     return terms;
   }
 
+  /* Tokens that carry no retrieval signal in the keyword fallback: the year
+   * range is already applied by the caller, and generic nouns (notifications,
+   * gazette) match everywhere or, in small year subsets, hijack the strict
+   * AND. Stopword-only goals must yield no groups (hence no matches). */
+  var GENERIC_TOKENS = new Set(['since', 'until', 'before', 'after', 'during',
+    'notifications', 'notification', 'gazette', 'published', 'issued', 'issue']);
+
   function queryGroups(goal) {
     return String(goal || '').split(/\s+/).filter(Boolean).map(function (tok) {
-      var alts = [tok.toLowerCase().replace(/^[^\w]+|[^\w]+$/g, '')]
-        .concat(expansionsFor(tok));
+      var main = tok.toLowerCase().replace(/^[^\w]+|[^\w]+$/g, '');
+      var alts = [main].concat(expansionsFor(tok));
       return Array.from(new Set(alts.filter(Boolean)));
-    }).filter(function (g) { return g.length; });
+    }).filter(function (g) {
+      if (!g.length) return false;
+      var main = g[0];
+      return !(STOPWORDS.has(main) || GENERIC_TOKENS.has(main) ||
+               /^(19|20)\d\d$/.test(main));
+    });
   }
 
   function cmpRows(a, b) {
@@ -169,7 +185,11 @@
       }).filter(function (s) { return s.hits > 0; });
       var allGroups = groups.length > 0;
       var strict = scored.filter(function (s) { return s.hits === groups.length; });
-      if (allGroups && strict.length) { matched = strict.map(function (s) { return s.r; }); method = 'keyword'; }
+      /* A near-empty strict set usually means one kept token is incidental
+       * (e.g. "victims" in a compensation goal whose other rows say only
+       * "compensation"): fall back to hit-ranked relaxed matching instead of
+       * dropping true matches the agent could have excluded itself. */
+      if (allGroups && strict.length >= 5) { matched = strict.map(function (s) { return s.r; }); method = 'keyword'; }
       else { scored.sort(function (a, b) { return b.hits - a.hits || cmpRows(a.r, b.r); }); matched = scored.map(function (s) { return s.r; }); method = 'keyword-relaxed'; }
     }
     matched = matched.slice().sort(cmpRows);
@@ -256,7 +276,10 @@
     rows.forEach(function (r) {
       var k = pdfKey(r) || (r.issue_date + '/' + r.issue_no);
       if (seen[k]) return; seen[k] = 1;
+      /* Name the document, not just its URL: a dead PDF must be identifiable
+       * (notification / G.O. number + subject) for secondary corroboration. */
       items.push('- ' + (r.issue_date || '') + ' · issue ' + (r.issue_no == null ? '' : r.issue_no) +
+        ' · ' + escCell(r.notification_no) + ' · ' + shortSubject(r.subject).slice(0, 80) +
         ' · ' + (pdfKey(r) || 'no URL in catalogue'));
     });
     return items.join('\n');
@@ -295,6 +318,7 @@
       (ctx.match && ctx.match.mode === 'chat' ? 'chat' : 'generic');
     if (target !== 'harness' && target !== 'chat') target = 'generic';
     var goalLine = String(ctx.goal || '').replace(/\s+/g, ' ').trim().slice(0, 160);
+    var candMd = candidatesMarkdown(ctx.match.candidates);
     var values = {
       GOAL: ctx.goal || '',
       GOAL_LINE: goalLine,
@@ -302,7 +326,7 @@
       SCOPE: scopeDescription(ctx.match, ctx.yearsLabel || ''),
       SNAPSHOT: ctx.snapshot || '',
       CATALOG_URL: ctx.catalogUrl || '',
-      CANDIDATES: candidatesMarkdown(ctx.match.candidates),
+      CANDIDATES: candMd,
       CANDIDATES_SUMMARY: ctx.match.candidates.length + ' notifications in ' +
         ctx.match.stats.pdfsInPrompt + ' PDFs — rows in candidates.jsonl, links in candidates.tsv.',
       UNREACHABLE: unreachableMarkdown(ctx.match.unreachable)
@@ -331,8 +355,11 @@
     }
     /* Large shell-target scopes reference the sidecar files instead of
        inlining hundreds of table rows (prompt size is the dominant token
-       cost; chat keeps inline links because it has no files). */
-    if (target !== 'chat' && ctx.match.stats && ctx.match.stats.pdfsInPrompt > 50 && sec.candidates_file) {
+       cost; chat keeps inline links because it has no files). PDF count alone
+       is a poor proxy — 47 dense PDFs with long notification strings inline
+       to >30k chars — so also switch on the rendered candidate size. */
+    if (target !== 'chat' && ctx.match.stats && sec.candidates_file &&
+        (ctx.match.stats.pdfsInPrompt > 50 || candMd.length > 18000)) {
       parts.push(fill(sec.candidates_file, values));
     } else {
       parts.push(fill(sec.candidates_intro, values));
@@ -389,7 +416,7 @@
     CLASSES: CLASSES, STOPWORDS: STOPWORDS,
     detectClasses: detectClasses, extractTerms: extractTerms,
     queryGroups: queryGroups, matchRows: matchRows,
-    candidatesMarkdown: candidatesMarkdown, buildPrompt: buildPrompt,
+    candidatesMarkdown: candidatesMarkdown, unreachableMarkdown: unreachableMarkdown, buildPrompt: buildPrompt,
     candidatesToCsv: candidatesToCsv, candidatesToTsv: candidatesToTsv,
     candidatesToJsonl: candidatesToJsonl,
     scopeDescription: scopeDescription, slugify: slugify

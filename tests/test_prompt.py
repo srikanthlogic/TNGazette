@@ -72,6 +72,31 @@ for (let i = 0; i < 55; i++) {
 }
 const bigMatch = P.matchRows(bigRows, goal, {mode:'agentic'});
 const promptHarnessBig = P.buildPrompt(template, Object.assign({}, ctx, {target:'harness', match:bigMatch}));
+// 100-goal eval regressions (scripts/eval_100_goals.py):
+const ordinanceClasses = P.detectClasses('Find ordinances published in 2023');
+const auctionRow = row({subject:'Auction sale notice for surplus stores', notification_no:'Notification No. II(2)/FIN/9/2024', url:'https://example.invalid/auction.pdf'});
+const auctionMatch = P.matchRows([auctionRow, quarryRow], 'Find auction notices in 2024', {});
+let denseRows = [];
+for (let i = 0; i < 20; i++) {
+  for (let j = 0; j < 10; j++) {
+    denseRows.push(row({subject:'Court notification ' + i + '-' + j,
+      notification_no:'Notification No. II(2)/CRT/' + '9'.repeat(180) + i + '-' + j + '/2023',
+      url:'https://example.invalid/dense' + i + '.pdf'}));
+  }
+}
+const denseMatch = P.matchRows(denseRows, 'Find court notifications in 2023', {mode:'agentic'});
+const promptDense = P.buildPrompt(template, Object.assign({}, ctx, {target:'harness', goal:'Find court notifications in 2023', match:denseMatch}));
+// Unreachable rows must identify the document (notif no + subject), not just URL.
+const unreachText = P.unreachableMarkdown([deadRow]);
+// Strict-AND cliff: only 1 row has both tokens; comp-only rows must survive via relaxed.
+let compRows = [row({subject:'Compensation to victims of custodial death', notification_no:'Notification No. II(2)/PUB/174(a)/2023', url:'https://example.invalid/comp-victims.pdf'})];
+for (let i = 0; i < 6; i++) {
+  compRows.push(row({subject:'Compensation award for land ' + i, notification_no:'Notification No. VI(1)/9(' + i + ')/2024', url:'https://example.invalid/comp' + i + '.pdf'}));
+}
+for (let i = 0; i < 30; i++) {
+  compRows.push(row({subject:'Quarry lease order ' + i, notification_no:'Notification No. II(2)/Q/' + i + '/2024', url:'https://example.invalid/filler' + i + '.pdf'}));
+}
+const compMatch = P.matchRows(compRows, 'Find compensation to victims notifications since 2024', {});
 const out = {
   classes: P.detectClasses(goal),
   terms: P.extractTerms(goal),
@@ -89,7 +114,21 @@ const out = {
   jsonl: P.candidatesToJsonl(m.candidates),
   tsv: P.candidatesToTsv(m.candidates),
   md: P.candidatesMarkdown(m.candidates),
-  slug: P.slugify(goal)
+  slug: P.slugify(goal),
+  ordinanceClasses: ordinanceClasses,
+  auctionClasses: P.detectClasses('Find auction notices in 2024'),
+  auctionMatched: auctionMatch.stats.matched,
+  taActsClasses: P.detectClasses('சட்டங்கள் 2024 அறிவிப்புகள்'),
+  taApptClasses: P.detectClasses('நியமனம் அறிவிப்புகள் 2025'),
+  taGoClasses: P.detectClasses('அரசாணை எண் 116'),
+  stopwordMatched: P.matchRows([highwayRow, quarryRow], 'the and or of is are was were to in on at by', {}).stats.matched,
+  awardGroups: P.queryGroups('Find award notifications since 2023'),
+  densePdfs: denseMatch.stats.pdfsInPrompt,
+  promptDenseFileMode: promptDense.indexOf('CANDIDATE NOTIFICATIONS (in files, not pasted') !== -1,
+  promptDenseLen: promptDense.length,
+  unreachText: unreachText,
+  compMatched: compMatch.stats.matched,
+  tenderTaGroups: P.queryGroups('டெண்டர் அறிவிப்புகள் 2024')
 };
 console.log(JSON.stringify(out));
 """
@@ -211,6 +250,44 @@ class TestPromptJS(unittest.TestCase):
         self.assertIn("CANDIDATE NOTIFICATIONS (in files, not pasted", p)
         self.assertIn("candidates.jsonl", p)
         self.assertLess(len(p), 20000)
+
+    def test_eval100_regressions(self):
+        # Ordinance-only goals missed the acts class (goal regex typo).
+        self.assertIn("acts", self.r["ordinanceClasses"])
+        # Auction is a first-class scope now, not a keyword accident.
+        self.assertIn("auction", self.r["auctionClasses"])
+        self.assertEqual(self.r["auctionMatched"], 1)
+        # Tamil suffixed forms: சட்டங்கள் (plural), நியமனம், அரசாணை.
+        self.assertIn("acts", self.r["taActsClasses"])
+        self.assertIn("appointment", self.r["taApptClasses"])
+        self.assertIn("government-order", self.r["taGoClasses"])
+        # Stopword-only and year/generic tokens must not fabricate a scope.
+        self.assertEqual(self.r["stopwordMatched"], 0)
+        flat = [w for g in self.r["awardGroups"] for w in g]
+        self.assertIn("award", flat)
+        for junk in ("find", "notifications", "since", "2023"):
+            self.assertNotIn(junk, flat)
+        # Dense inline scope switches to sidecar files on rendered size.
+        self.assertLessEqual(self.r["densePdfs"], 50)
+        self.assertTrue(self.r["promptDenseFileMode"])
+        self.assertLess(self.r["promptDenseLen"], 20000)
+        # Strict-AND cliff + Tamil tender transliteration.
+        self.assertEqual(self.r["compMatched"], 7)
+        flat_ta = [w for g in self.r["tenderTaGroups"] for w in g]
+        self.assertIn("tender", flat_ta)
+        # Unreachable listing names the document for corroboration.
+        self.assertIn("VI(1)/1/2023", self.r["unreachText"])
+        self.assertIn("HIGHWAYS ACT", self.r["unreachText"])
+
+    def test_sidecar_download_names_match_prompt(self):
+        # The harness fetch.sh reads candidates.tsv beside the prompt; the
+        # builder must download under exactly that name.
+        goal_js = (ROOT / "site" / "assets" / "goal.js").read_text(encoding="utf-8")
+        self.assertIn("download('candidates.tsv'", goal_js)
+        self.assertIn("download('candidates.jsonl'", goal_js)
+        tpl = json.loads(TEMPLATE.read_text(encoding="utf-8"))
+        self.assertNotIn("93 PDFs", json.dumps(tpl["sections"]))
+        self.assertIn("dirname", tpl["sections"]["harness_script"])
 
     def test_exports(self):
         self.assertIn("172(a-5)", self.r["csv"])

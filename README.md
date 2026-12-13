@@ -48,7 +48,15 @@ python -m http.server -d _site 8000
 
 **`/goal.html`** turns a free-text goal (e.g. “is my land being acquired for the
 Dindigul bypass?”) into a visible, copyable research prompt with a complete
-candidate list of notification PDFs. Everything runs in the browser over a
+candidate list of notification PDFs. **Architecture, stated plainly:** GitHub
+Pages is static-only — there is no backend, no server-side prompt generation,
+no AI and no PDF fetching in this site. (1) Pages serves the HTML/JS + catalog
+JSON files; (2) your browser downloads the catalog shards/template and
+assembles the prompt + candidate downloads locally; (3) you paste the prompt
+into the AI you prefer (Claude Code/Codex/Hermes agent, a general shell agent,
+or a web chat), and *that* AI downloads and reads the listed PDFs. The
+below scores grade step (2) — the scope handed over — not the downstream AI's
+answer quality. Everything runs in the browser over a
 **separate catalog index** — `search-index.json` is unchanged:
 
 - `catalog/manifest.json` + `catalog/<year>.json` — per-year shards, one row per
@@ -69,6 +77,28 @@ needing a year range, lossy chat mode) is stated on `/goal.html` and
 Validated by unit tests plus a fixture end-to-end test
 (`tests/test_goal_e2e.py`, real 2023 Dindigul-bypass gazette extracts) running
 in the Pages workflow.
+
+[![Is my land being taken for the Dindigul bypass? — 58-second demo](docs/dindigul-demo-poster.jpg)](docs/dindigul-demo.mp4)
+
+▶ **[Watch the Dindigul demo](docs/dindigul-demo.mp4)** (58s) — a citizen asks
+in Tamil/English, the builder enumerates the complete 242-notification scope,
+an agent reads every PDF and returns village + survey numbers cited by page —
+then the honest scores (below) and the dead-PDF case.
+▶ **[Watch the Shops demo](docs/shops-demo.mp4)** (64s) — “Can my shop stay open
+all night?”: a Google-AI-mode-style summary quotes the expired 2023 order;
+the prompt (built in your browser, static files only) hands your AI —
+Claude / Codex / Opencode — the renewal chain instead: 2023 expired, 2025
+24×7 for 10+ staff, Aug 2026 365-days renewed, conditions attached.
+
+**Honest capability scores** (`python scripts/eval_100_goals.py`, 100 goals,
+82 with PDF/SQL-verified ground truth, catalog snapshot 2026-12-13, prompt
+template v5): complete scope in prompt **97/100** (77 of 82 perfect; the
+remainder are mostly broad goals truncated by the 200-PDF cap or dead PDFs
+listed as unreachable), agent candidate recall **88/100**, Tamil-goal scope
+**96/100**, plain web chat **61/100** (10-PDF cap — explicitly lossy). The
+scorecard with caveats is on `/goal.html#capability`; the older 8-goal
+`scripts/eval_prompts.py` loads extraordinary rows only, so its counts differ
+slightly from the shipped page (full catalog incl. weekly gazettes).
 
 **G.O. index (`/go.html`):** Government Orders *published in the gazette*,
 parsed from notification references by `scripts/build_go_index.py` into

@@ -25,9 +25,23 @@
     <h1>Ask the gazette a question.</h1>
     <p class="goal-lede">Describe what you are trying to find, in your own words.
     This page turns it into a research prompt with the complete list of candidate
-    notifications attached — ready to copy into an agent that can read PDFs.
-    Nothing leaves your browser: the catalog is fetched as static files and the
-    prompt is assembled here.</p>
+    notifications attached — ready to copy into the AI you prefer. <strong>This
+    site never searches a database server or reads a PDF for you</strong> — there
+    is no backend here at all:</p>
+    <div class="how-it-works" aria-label="How the prompt is made and where the finding happens">
+      <div><strong>1 · GitHub Pages serves files only</strong>
+        Static HTML, JavaScript and catalog JSON — no server, no account, no
+        database request, no AI running anywhere in this site.</div>
+      <div><strong>2 · Your browser builds the prompt</strong>
+        The catalog shards and prompt template download to your browser, which
+        matches your goal to the complete scope and assembles the prompt plus
+        candidate files locally.</div>
+      <div><strong>3 · Your preferred AI does the finding</strong>
+        Paste the prompt into Claude Code, Codex, Hermes, another agent with
+        file access — or a chat AI. <em>That</em> AI downloads the listed PDFs,
+        reads them, and answers with citations. Its quality decides the answer;
+        this page only decides what it must read.</div>
+    </div>
 
     <form id="goal-form">
       <label for="goal">Your goal</label>
@@ -100,6 +114,44 @@
     </details>
   </section>
 
+  <section id="capability" class="capability" aria-labelledby="capability-title">
+    <h2 id="capability-title">Honest capability scores</h2>
+    <p class="cap-note">Measured, not marketed: a 100-goal eval against ground truth
+    verified in the PDFs and by independent database queries
+    (<a href="https://github.com/srikanthlogic/TNGazette/blob/main/scripts/eval_100_goals.py">scripts/eval_100_goals.py</a>,
+    catalog snapshot 2026-12-13, prompt template v5). 82 goals have verifiable
+    answers; the rest are scope/negative controls. Scores are means over those
+    82 — re-run it yourself after any change.</p>
+    <div class="score-row">
+      <span class="score-label">Complete scope in the prompt<span class="score-why">every known-relevant notification is named — in candidates, or in the unreachable list if its PDF is gone</span></span>
+      <span class="score-bar"><span class="score-fill" style="display:block;width:97%"></span></span>
+      <span class="score-num">97<small>/100</small></span>
+    </div>
+    <div class="score-row">
+      <span class="score-label">Agent downloads contain the answer<span class="score-why">reachable candidates after the 200-PDF ranking cap (agent harness / generic mode)</span></span>
+      <span class="score-bar"><span class="score-fill" style="display:block;width:88%"></span></span>
+      <span class="score-num">88<small>/100</small></span>
+    </div>
+    <div class="score-row">
+      <span class="score-label">Tamil-language goals<span class="score-why">goal in Tamil (or transliterated) → complete scope; the answer language is a separate setting</span></span>
+      <span class="score-bar"><span class="score-fill" style="display:block;width:96%"></span></span>
+      <span class="score-num">96<small>/100</small></span>
+    </div>
+    <div class="score-row">
+      <span class="score-label">Plain web chat<span class="score-why">ChatGPT/Claude/Gemini web can open at most 10 PDFs — village and survey detail will be incomplete</span></span>
+      <span class="score-bar"><span class="score-fill mid" style="display:block;width:61%"></span></span>
+      <span class="score-num">61<small>/100</small></span>
+    </div>
+    <ul class="cap-caveats">
+      <li><strong>Broad goals are capped.</strong> “All government orders in 2025” is 581 known rows in 671 PDFs; the prompt includes the 200 best-ranked PDFs and tells you to narrow the years or use the full catalog. That ceiling is why the agent score is 88, not 97.</li>
+      <li><strong>Some documents are gone everywhere.</strong> 149 catalog entries are unreachable live and in the Wayback Machine — including the famous G.O. Ms. No. 116 (2023) on custodial compensation. They are listed by name as gaps; “not found” never means “never published”.</li>
+      <li><strong>Place filtering happens inside PDFs.</strong> Catalog subjects are generic (“Acquisition of Lands”), so the builder enumerates a complete class-by-year scope instead of ranking — correct answers can sit below hundreds of irrelevant rows an agent must read through.</li>
+      <li><strong>Scanned PDFs without a text layer cannot be grepped</strong> and are reported unverified, not OCR’d.</li>
+      <li><strong>The scores measure the prompt builder, not your AI.</strong> The 97/88/61 figures above grade the candidate scope this page (in your browser) puts in front of an AI. Whether that AI reads carefully, cites honestly and finishes the job depends on the model and tools <em>you</em> paste the prompt into — a chat-only AI cannot download files at all, which is exactly the 61.</li>
+    </ul>
+    <p class="small">Per-goal detail (method, class, prompt size, recall by family) is in the eval script’s output. The older 8-goal check is <code>scripts/eval_prompts.py</code>; note it loads extraordinary rows only, so its counts differ slightly from this page, which searches the full catalog (extraordinary + weekly gazettes).</p>
+  </section>
+
   <p class="small">First time? <button type="button" class="btn-link" data-drawer="drawer-guide">Steps and limits</button> — how to run the prompt, and what it cannot do.</p>
 
 <aside class="drawer" id="drawer-guide" role="dialog" aria-modal="true" aria-labelledby="drawer-guide-title" hidden>
@@ -108,7 +160,7 @@
     <h3>How to run it</h3>
     <ol class="steps">
       <li><strong>Copy or download the prompt.</strong> The candidate list and a worked download-and-grep script are already inside it.</li>
-      <li><strong>Give it to an agent that can fetch files.</strong> The agent downloads each PDF, extracts the text, and reads the notifications.</li>
+      <li><strong>Give it to the AI you prefer.</strong> This page is static files on GitHub Pages — it has no backend, runs no AI, and never fetches a PDF. Your browser built the prompt locally (step 2 above); your agent or chat AI must now download each PDF, extract the text, and read the notifications.</li>
       <li><strong>Check the citations.</strong> Every answer row should cite notification number, date, PDF page and link. Spot-check one link yourself before relying on the result.</li>
     </ol>
     <h3>What this cannot do — read before you rely on it</h3>
