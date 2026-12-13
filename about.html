@@ -6,7 +6,7 @@
 <title>About — TN Gazette Archiver</title>
 <meta name="description" content="What the TN Gazette Archiver is, how the weekly pipeline works, what it cannot do, and how to use the data — including the goal-prompt builder and catalog index.">
 <link rel="canonical" href="https://srikanthlogic.github.io/TNGazette/about.html">
-<link rel="stylesheet" href="assets/style.css?v=202612130902">
+<link rel="stylesheet" href="assets/style.css?v=202612131245">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗞️</text></svg>">
 </head>
 <body>
@@ -54,11 +54,16 @@
       (SQLite) is the single source of truth. CSVs are regenerated exports; the
       homepage search, the <a href="dashboard.html">dashboard</a>, and the catalog
       index below are all built from it at publish time.</li>
-      <li><strong>Static site, no server.</strong> Search runs in your browser over
-      a generated index. The <a href="goal.html">goal-prompt builder</a> and the
-      catalog shards are likewise static files — no accounts, no tracking, nothing
-      to upload. Your question never leaves your browser unless you paste a prompt
-      into a third-party AI service yourself.</li>
+      <li><strong>Static site, no backend.</strong> GitHub Pages serves files
+      only — there is no TN Gazette server behind this site: no database
+      queries at request time, no accounts, no AI generation. Search and the
+      <a href="goal.html">goal-prompt builder</a> both run in your browser over
+      generated static indexes (catalog shards + prompt template are downloaded
+      as files and matched locally). The <em>finding</em> is deliberately
+      outsourced: you paste the generated prompt into the AI you prefer, and
+      that AI downloads and reads the PDFs. (Only exception to “nothing leaves
+      your browser”: a shared deep link carries your goal in its <code>?g=</code>
+      URL.)</li>
     </ol>
   </section>
 
@@ -75,6 +80,12 @@
     for agents), then writes a visible prompt instructing an agent to download
     and read those PDFs and cite notification number, date, page and link for
     every claim.</p>
+    <p>To be precise about who does what: <strong>GitHub Pages does nothing but
+    serve these static files; your browser builds the prompt; your preferred
+    AI — an agent harness with file access, or a chat AI — does the finding.</strong>
+    The capability scores linked below therefore grade the browser-side builder
+    (the scope it hands over), not the downstream AI's final answer, which
+    depends on the model and tools you choose.</p>
     <p>The homepage <code>search-index.json</code> is deliberately unchanged by
     this: it stays the small, stable index the existing search depends on.</p>
   </section>
@@ -90,6 +101,13 @@
         <li><strong>No OCR.</strong> Scanned PDFs without a text layer are reported unverified rather than transcribed.</li>
         <li><strong>Plain chat cannot read hundreds of PDFs.</strong> The prompt builder's agentic mode needs browsing/code execution; chat mode is explicitly lossy.</li>
       </ul>
+      <p><strong>Measured, not estimated:</strong> in a 100-goal eval against
+      PDF-verified ground truth, the complete scope reaches the prompt on
+      <strong>97/100</strong> goals and the downloadable candidate list contains
+      the answer on <strong>88/100</strong> (agent mode) but only <strong>61/100</strong>
+      in plain web chat (10-PDF cap). Full scorecard and caveats:
+      <a href="goal.html#capability">goal.html#capability</a> — reproduce with
+      <code>scripts/eval_100_goals.py</code>.</p>
     </div>
   </section>
 

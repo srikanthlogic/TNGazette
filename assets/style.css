@@ -103,6 +103,12 @@ footer{border-top:4px double var(--ink);text-align:center;padding:1.2rem;font-si
 .goal-ask h1{font-family:var(--serif);font-size:2.5rem;line-height:1.12;margin:.4rem 0 .5rem;letter-spacing:.2px}
 @media(max-width:640px){.goal-ask h1{font-size:2rem}}
 .goal-lede{font-size:1.02rem;color:#33475c;max-width:62ch;margin:.2rem 0 1.2rem}
+.how-it-works{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.7rem;margin:0 0 1.4rem;max-width:none}
+.how-it-works div{border:1px solid var(--line);border-top:3px solid var(--ink);background:var(--card);padding:.65rem .8rem;font-size:.88rem;line-height:1.45}
+.how-it-works div:nth-child(2){border-top-color:var(--accent)}
+.how-it-works div:nth-child(3){border-top-color:#b7791f}
+.how-it-works strong{display:block;font-size:.92rem;margin-bottom:.2rem}
+@media(max-width:640px){.how-it-works{grid-template-columns:1fr}}
 #goal-form label{font-weight:700}
 #goal-form textarea,#goal{width:100%;font-size:1.12rem;line-height:1.45;padding:.8rem .95rem;
   border:2px solid var(--ink);border-radius:6px;background:#fff;font-family:inherit}
@@ -135,6 +141,22 @@ footer{border-top:4px double var(--ink);text-align:center;padding:1.2rem;font-si
 .goal-how .steps{max-width:62ch;padding-left:1.4rem}
 .goal-how .steps li{margin:.55rem 0}
 .goal-limits .limit-list{max-width:72ch;border-left:4px solid var(--accent);padding-left:1.2rem}
+/* Honest capability scorecard (100-goal eval, template v5) */
+.capability{margin-top:2.2rem}
+.capability h2{font-family:var(--serif);font-size:1.6rem;margin:.2rem 0 .4rem}
+.capability .cap-note{color:var(--muted);font-size:.92rem;max-width:72ch}
+.score-row{display:grid;grid-template-columns:minmax(190px,1fr) 2fr 64px;gap:.8rem;align-items:center;
+  padding:.55rem 0;border-bottom:1px solid var(--line)}
+.score-row .score-label{font-weight:600}
+.score-row .score-why{display:block;font-weight:400;color:var(--muted);font-size:.85rem;margin-top:.15rem}
+.score-bar{height:14px;background:#efe6cf;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.score-fill{height:100%;background:var(--accent);border-radius:999px}
+.score-fill.mid{background:#b7791f}
+.score-fill.low{background:#7a828c}
+.score-num{font-family:var(--serif);font-size:1.35rem;font-weight:700;text-align:right}
+.cap-caveats{max-width:72ch;padding-left:1.2rem}
+.cap-caveats li{margin:.45rem 0}
+@media(max-width:640px){.score-row{grid-template-columns:1fr 56px}.score-bar{grid-column:1/-1;order:3}}
 details{margin:.8rem 0}
 summary{cursor:pointer;font-weight:700;padding:.5rem 0;min-height:44px}
 
