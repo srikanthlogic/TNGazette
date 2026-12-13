@@ -1,5 +1,6 @@
 """Tests for scripts/build_site.py (GitHub Pages dashboard generator)."""
 import json
+import sqlite3
 import re
 import sys
 import tempfile
@@ -49,7 +50,8 @@ class TestBuildSite(unittest.TestCase):
             self.assertNotIn("Recent commits", page)        # repo management stays off homepage
             self.assertIn('id="q-hero"', page)              # prominent hero search
             self.assertIn('id="year-filter"', page)         # year filter in search section
-            self.assertIn('<option value="2026">2026</option>', page)
+            _max_year = max(gazette_db.get_stats()["extraordinary_by_year"])
+            self.assertIn(f'<option value="{_max_year}">{_max_year}</option>', page)
 
             dash = (out / "dashboard.html").read_text(encoding="utf-8")
             self.assertEqual(re.findall(r"__[A-Z_]+__", dash), [], "unfilled dashboard tokens")
@@ -59,15 +61,22 @@ class TestBuildSite(unittest.TestCase):
             self.assertIn("Coverage by year", dash)
             self.assertIn("Data artifacts", dash)
             self.assertIn("tngazette.db", dash)
-            self.assertNotIn("Data last URL-checked —", dash)  # em-dash sort bug regression
+            # em-dash sort bug regression: only when the DB has check timestamps
+            _c = sqlite3.connect(gazette_db.DB_PATH)
+            _checked = [r[0] for r in _c.execute(
+                "SELECT MAX(last_checked) FROM extraordinary UNION ALL SELECT MAX(last_checked) FROM gazettes") if r[0]]
+            _c.close()
+            if _checked:
+                self.assertNotIn("Data last URL-checked —", dash)
 
             index = json.loads((out / "search-index.json").read_text(encoding="utf-8"))
-            self.assertGreater(len(index), 15000)
+            self.assertEqual(len(index), stats["extraordinary_total"] + stats["gazettes_total"])
             self.assertTrue(all(r.get("u") is not None for r in index[:100]))
             payload = json.loads((out / "data.json").read_text(encoding="utf-8"))
             self.assertEqual(payload["stats"]["extraordinary"]["total"], stats["extraordinary_total"])
             self.assertGreaterEqual(payload["stats"]["extraordinary"]["reachable"], stats["extraordinary_live"])
-            self.assertEqual(len(payload["stats"]["years"]), 19)
+            _years = {int(y) for y in stats["extraordinary_by_year"]} | {int(y) for y in stats["gazettes_by_year"] if y is not None}
+            self.assertEqual(len(payload["stats"]["years"]), len(_years))
             self.assertTrue(all(a["sha256"] for a in payload["artifacts"]))
             self.assertFalse((out / "artifacts").exists(), "artifacts=none must not copy files")
 

@@ -1,8 +1,28 @@
-*.pyc
+venv/
 __pycache__/
+*.pyc
+*.parquet
+# 2025 extraordinary is ~186 MB (Subject cells reach 440 KB), over GitHub 100 MB
+# file cap - see issue for coverage/size strategy
+data/ExtraOrdinaryGazattes_2025.csv
+
+# PDFs fetched by the daily update pipeline (cache only, never committed)
+scripts/.pdf_cache/
+tngazette/
+
+# Scheduler run-state (last-check watermark)
+scripts/.last_check
+
+# Scheduler driver single-instance lock
+scripts/.driver.lock
+
+# Daily TN runtime state (changes every tick; durable record is day pages + CSVs)
+data/dailytn/digest-latest.json
+data/dailytn/.digest_sent.json
+scripts/.dtn.lock
+scripts/.dtn_cache/
 *.pyo
 *.egg-info/
-venv/
 .venv/
 .env
 *.db-journal
@@ -14,8 +34,9 @@ venv/
 *.swo
 *~
 .DS_Store
-
-# Keep the database and data
+_site/
+/runs.json
+data/live_scrape_*.json
 !data/tngazette.db
 !data/*.csv
 !data/wayback_snapshots/
