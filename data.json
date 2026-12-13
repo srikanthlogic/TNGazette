@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T07:58:20.794287+00:00",
+  "generated_at": "2026-12-13T09:02:41.563433+00:00",
   "repo": "srikanthlogic/TNGazette",
   "branch": "main",
   "stats": {
@@ -487,6 +487,12 @@
       {
         "date": "2026-12-13",
         "author": "TNGazette Bot",
+        "subject": "fix: verification bugs #38-#49 (scrapers, CSV import/export, site/daily pages)",
+        "sha": "cc1b788f"
+      },
+      {
+        "date": "2026-12-13",
+        "author": "TNGazette Bot",
         "subject": "Merge upstream/main into downstream main (sync after PR #37)",
         "sha": "50ed6b6a"
       },
@@ -549,17 +555,11 @@
         "author": "TNGazette Bot",
         "subject": "eval+fix(goal): df-filtered keyword scope, CDX + secondary-source lanes",
         "sha": "ecc33bb3"
-      },
-      {
-        "date": "2026-12-13",
-        "author": "TNGazette Bot",
-        "subject": "feat(embeddings): all issuers exposed + explorer",
-        "sha": "982445c6"
       }
     ],
     "contributors": {
       "srikanthlogic": 197,
-      "TNGazette Bot": 79,
+      "TNGazette Bot": 80,
       "Srikanth L": 54,
       "github-actions[bot]": 14,
       "Sisyphus": 12,
@@ -568,6 +568,39 @@
     }
   },
   "runs": [
+    {
+      "name": "Deploy GitHub Pages",
+      "status": "in_progress",
+      "conclusion": null,
+      "event": "push",
+      "branch": "main",
+      "created_at": "2026-12-13T09:01:46Z",
+      "duration_min": 0.1,
+      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/49090304832",
+      "run_number": 23
+    },
+    {
+      "name": "Datasette check",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "push",
+      "branch": "main",
+      "created_at": "2026-12-13T09:01:46Z",
+      "duration_min": 0.7,
+      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/49090304814",
+      "run_number": 8
+    },
+    {
+      "name": "pages build and deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "dynamic",
+      "branch": "gh-pages",
+      "created_at": "2026-12-13T07:58:27Z",
+      "duration_min": 0.6,
+      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/49084558614",
+      "run_number": 27
+    },
     {
       "name": "Datasette check",
       "status": "completed",
@@ -581,12 +614,12 @@
     },
     {
       "name": "Deploy GitHub Pages",
-      "status": "in_progress",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "success",
       "event": "push",
       "branch": "main",
       "created_at": "2026-12-13T07:57:31Z",
-      "duration_min": 0.1,
+      "duration_min": 1.0,
       "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/49084482423",
       "run_number": 22
     },
@@ -864,39 +897,6 @@
       "duration_min": 0.2,
       "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/49003066011",
       "run_number": 15
-    },
-    {
-      "name": "Deploy GitHub Pages",
-      "status": "completed",
-      "conclusion": "success",
-      "event": "push",
-      "branch": "main",
-      "created_at": "2026-12-12T17:19:26Z",
-      "duration_min": 0.6,
-      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/49003010909",
-      "run_number": 12
-    },
-    {
-      "name": "Deploy branch preview",
-      "status": "completed",
-      "conclusion": "success",
-      "event": "push",
-      "branch": "port-v2-to-upstream",
-      "created_at": "2026-12-12T17:19:19Z",
-      "duration_min": 0.8,
-      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/49002999681",
-      "run_number": 3
-    },
-    {
-      "name": "pages build and deployment",
-      "status": "completed",
-      "conclusion": "success",
-      "event": "dynamic",
-      "branch": "gh-pages",
-      "created_at": "2026-12-12T16:42:25Z",
-      "duration_min": 0.7,
-      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/48999186157",
-      "run_number": 14
     }
   ],
   "artifacts": [
@@ -938,28 +938,28 @@
     },
     {
       "file": "ExtraOrdinaryGazattes_2023.csv",
-      "size_bytes": 140753,
-      "size": "137.5 KB",
-      "sha256": "18aaa23755d343f4a478077e6209421971c69ff86975bcb80dd965206c4af083",
-      "modified_in_git": "2023-10-29",
+      "size_bytes": 317325,
+      "size": "309.9 KB",
+      "sha256": "0e4a99606591a5a61929e8cdb51953f278625e8aa827ef0af5616fe7f645b339",
+      "modified_in_git": "2026-12-13",
       "url": "artifacts/ExtraOrdinaryGazattes_2023.csv",
       "kind": "CSV export"
     },
     {
       "file": "Gazattes_2023.csv",
-      "size_bytes": 171495,
-      "size": "167.5 KB",
-      "sha256": "2172ff4d3e6563bdeb48f9fc736016a3daffafacb3a81b4fa7f553412dac3e4f",
-      "modified_in_git": "2023-10-29",
+      "size_bytes": 209028,
+      "size": "204.1 KB",
+      "sha256": "736732f316bfe8dde9de92382aa6f485f050b4fef990abb793e8d50d0bf76fd1",
+      "modified_in_git": "2026-12-13",
       "url": "artifacts/Gazattes_2023.csv",
       "kind": "CSV export"
     },
     {
       "file": "GazatteIssues_2023.csv",
-      "size_bytes": 39589,
-      "size": "38.7 KB",
-      "sha256": "89cf864d919d5ecad346ba6e55d9132f4492ca7a1c8a6d4c22598ead4a28d24c",
-      "modified_in_git": "2023-10-29",
+      "size_bytes": 50897,
+      "size": "49.7 KB",
+      "sha256": "2ba3d1e3d95cece052da57e2e141ab24c9ee23b32cf969d5ce43c734806b7780",
+      "modified_in_git": "2026-12-13",
       "url": "artifacts/GazatteIssues_2023.csv",
       "kind": "CSV export"
     },
@@ -1067,7 +1067,7 @@
   ],
   "catalog": {
     "schema_version": 1,
-    "generated_at": "2026-12-13T07:58:19.660621+00:00",
+    "generated_at": "2026-12-13T09:02:40.415429+00:00",
     "db_sha256": "31d4ada252f7bb84e94552a0544d5c9175454462fe445f3ab9bf507bd3feb156",
     "totals": {
       "entries": 20348,
@@ -1298,7 +1298,7 @@
   },
   "go_index": {
     "schema_version": 1,
-    "generated_at": "2026-12-13T07:58:20.515116+00:00",
+    "generated_at": "2026-12-13T09:02:41.288322+00:00",
     "db_sha256": "31d4ada252f7bb84e94552a0544d5c9175454462fe445f3ab9bf507bd3feb156",
     "totals": {
       "go_entries": 7031,
