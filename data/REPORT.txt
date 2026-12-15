@@ -1,12 +1,12 @@
 ============================================================
 TN GAZETTE DATABASE REPORT
-Generated: 2026-12-12T12:52:44.637735+00:00
+Generated: 2026-12-15T02:25:52.252526+00:00
 ============================================================
 
 EXTRAORDINARY GAZETTES
 ----------------------------------------
-  Total entries:    12165
-  Live (200):       11731
+  Total entries:    12173
+  Live (200):       11739
   Deleted (404):    434
   Unchecked:        0
   By year:
@@ -28,12 +28,12 @@ EXTRAORDINARY GAZETTES
     2023: 689 
     2024: 506 ✓
     2025: 878 ✓
-    2026: 516 ✓
+    2026: 524 ✓
 
 REGULAR GAZETTES
 ----------------------------------------
-  Total entries:    8183
-  Live (200):       8113
+  Total entries:    8186
+  Live (200):       8116
   Deleted (404):    66
   Unchecked:        0
   Gazette issues:   932
@@ -56,45 +56,45 @@ REGULAR GAZETTES
     2023: 473 
     2024: 420 ✓
     2025: 464 ✓
-    2026: 406 ✓
+    2026: 409 ✓
 
 === EXTRAORDINARY AVAILABILITY REPORT ===
-Total URLs:    12165
-Live (200):    11731
+Total URLs:    12173
+Live (200):    11739
 Deleted (404): 434
 Unreachable:   0
 Unchecked:     0
-On Wayback:    9062
+On Wayback:    10344
 
 By year:
   2008: 45 total, 45 live, 0 deleted, 45 wayback (100%)
-  2009: 493 total, 493 live, 0 deleted, 471 wayback (95%)
-  2010: 638 total, 634 live, 4 deleted, 579 wayback (90%)
-  2011: 799 total, 783 live, 16 deleted, 726 wayback (90%)
-  2012: 687 total, 684 live, 3 deleted, 614 wayback (89%)
+  2009: 493 total, 493 live, 0 deleted, 492 wayback (99%)
+  2010: 638 total, 634 live, 4 deleted, 618 wayback (96%)
+  2011: 799 total, 783 live, 16 deleted, 772 wayback (96%)
+  2012: 687 total, 684 live, 3 deleted, 687 wayback (100%)
   2013: 665 total, 659 live, 6 deleted, 630 wayback (94%)
-  2014: 471 total, 407 live, 64 deleted, 456 wayback (96%)
+  2014: 471 total, 407 live, 64 deleted, 465 wayback (98%)
   2015: 312 total, 141 live, 171 deleted, 310 wayback (99%)
-  2016: 448 total, 425 live, 23 deleted, 424 wayback (94%)
-  2017: 778 total, 764 live, 14 deleted, 738 wayback (94%)
-  2018: 767 total, 757 live, 10 deleted, 705 wayback (91%)
+  2016: 448 total, 425 live, 23 deleted, 443 wayback (98%)
+  2017: 778 total, 764 live, 14 deleted, 777 wayback (99%)
+  2018: 767 total, 757 live, 10 deleted, 737 wayback (96%)
   2019: 705 total, 677 live, 28 deleted, 668 wayback (94%)
-  2020: 901 total, 879 live, 22 deleted, 847 wayback (94%)
-  2021: 836 total, 819 live, 17 deleted, 790 wayback (94%)
-  2022: 1031 total, 1006 live, 25 deleted, 958 wayback (92%)
-  2023: 689 total, 659 live, 30 deleted, 101 wayback (14%)
-  2024: 506 total, 505 live, 1 deleted, 0 wayback (0%)
-  2025: 878 total, 878 live, 0 deleted, 0 wayback (0%)
-  2026: 516 total, 516 live, 0 deleted, 0 wayback (0%)
+  2020: 901 total, 879 live, 22 deleted, 892 wayback (99%)
+  2021: 836 total, 819 live, 17 deleted, 835 wayback (99%)
+  2022: 1031 total, 1006 live, 25 deleted, 1006 wayback (97%)
+  2023: 689 total, 659 live, 30 deleted, 659 wayback (95%)
+  2024: 506 total, 505 live, 1 deleted, 292 wayback (57%)
+  2025: 878 total, 878 live, 0 deleted, 3 wayback (0%)
+  2026: 524 total, 524 live, 0 deleted, 13 wayback (2%)
 ---
 
 === GAZETTES AVAILABILITY REPORT ===
-Total URLs:    8183
-Live (200):    8113
+Total URLs:    8186
+Live (200):    8116
 Deleted (404): 66
 Unreachable:   0
 Unchecked:     0
-On Wayback:    6469
+On Wayback:    6940
 
 By year:
   2008: 124 total, 123 live, 1 deleted, 123 wayback (99%)
@@ -112,7 +112,7 @@ By year:
   2020: 380 total, 380 live, 0 deleted, 380 wayback (100%)
   2021: 424 total, 424 live, 0 deleted, 424 wayback (100%)
   2022: 459 total, 459 live, 0 deleted, 459 wayback (100%)
-  2023: 473 total, 466 live, 7 deleted, 90 wayback (19%)
-  2024: 420 total, 420 live, 0 deleted, 0 wayback (0%)
-  2025: 464 total, 464 live, 0 deleted, 0 wayback (0%)
-  2026: 406 total, 406 live, 0 deleted, 0 wayback (0%)
+  2023: 473 total, 466 live, 7 deleted, 461 wayback (97%)
+  2024: 420 total, 420 live, 0 deleted, 27 wayback (6%)
+  2025: 464 total, 464 live, 0 deleted, 1 wayback (0%)
+  2026: 409 total, 409 live, 0 deleted, 72 wayback (17%)
