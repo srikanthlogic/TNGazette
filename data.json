@@ -1,31 +1,31 @@
 {
-  "generated_at": "2026-12-22T06:19:43.129409+00:00",
+  "generated_at": "2026-12-28T17:39:40.641858+00:00",
   "repo": "srikanthlogic/TNGazette",
   "branch": "main",
   "stats": {
     "extraordinary": {
-      "total": 12177,
-      "live": 11743,
+      "total": 12181,
+      "live": 11747,
       "dead404": 434,
       "unchecked": 0,
       "other": 0,
       "wayback": 10453,
-      "reachable": 12070,
-      "distinct_urls": 8314,
-      "last_checked": "2026-12-21T14:46:35.285061+00:00"
+      "reachable": 12074,
+      "distinct_urls": 8318,
+      "last_checked": "2026-12-28T16:02:36.733294+00:00"
     },
     "gazettes": {
-      "total": 8197,
-      "live": 8127,
+      "total": 8204,
+      "live": 8134,
       "dead404": 66,
       "unchecked": 0,
       "other": 4,
       "wayback": 6944,
-      "reachable": 8155,
-      "distinct_urls": 8160,
-      "last_checked": "2026-12-21T14:46:36.291398+00:00"
+      "reachable": 8162,
+      "distinct_urls": 8167,
+      "last_checked": "2026-12-28T16:02:38.065982+00:00"
     },
-    "gazette_issues_total": 933,
+    "gazette_issues_total": 934,
     "extraordinary_by_year": [
       {
         "year": 2008,
@@ -209,13 +209,13 @@
       },
       {
         "year": 2026,
-        "total": 528,
-        "live": 528,
+        "total": 532,
+        "live": 532,
         "dead404": 0,
         "unchecked": 0,
         "other": 0,
         "wayback": 13,
-        "reachable": 528
+        "reachable": 532
       }
     ],
     "gazettes_by_year": [
@@ -401,13 +401,13 @@
       },
       {
         "year": 2026,
-        "total": 420,
-        "live": 420,
+        "total": 427,
+        "live": 427,
         "dead404": 0,
         "unchecked": 0,
         "other": 0,
         "wayback": 72,
-        "reachable": 420
+        "reachable": 427
       }
     ],
     "years": [
@@ -485,6 +485,12 @@
     ],
     "recent_commits": [
       {
+        "date": "2026-12-28",
+        "author": "TNGazette Bot",
+        "subject": "Auto-refresh: 2026-12-28",
+        "sha": "5f31e064"
+      },
+      {
         "date": "2026-12-21",
         "author": "TNGazette Bot",
         "subject": "Auto-refresh: 2026-12-21",
@@ -549,17 +555,11 @@
         "author": "TNGazette Bot",
         "subject": "feat(go): G.O. index from gazette notifications + search page",
         "sha": "19dce7a9"
-      },
-      {
-        "date": "2026-12-13",
-        "author": "TNGazette Bot",
-        "subject": "eval+fix(goal): df-filtered keyword scope, CDX + secondary-source lanes",
-        "sha": "9ec27531"
       }
     ],
     "contributors": {
       "srikanthlogic": 197,
-      "TNGazette Bot": 84,
+      "TNGazette Bot": 85,
       "Srikanth L": 54,
       "github-actions[bot]": 14,
       "Sisyphus": 12,
@@ -572,10 +572,43 @@
       "name": "Deploy GitHub Pages",
       "status": "in_progress",
       "conclusion": null,
+      "event": "workflow_run",
+      "branch": "main",
+      "created_at": "2026-12-28T17:38:52Z",
+      "duration_min": 0.1,
+      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/52349541540",
+      "run_number": 30
+    },
+    {
+      "name": "Weekly Gazette Refresh",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "schedule",
+      "branch": "main",
+      "created_at": "2026-12-28T15:59:21Z",
+      "duration_min": 99.5,
+      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/52331649488",
+      "run_number": 4
+    },
+    {
+      "name": "pages build and deployment",
+      "status": "completed",
+      "conclusion": "success",
+      "event": "dynamic",
+      "branch": "gh-pages",
+      "created_at": "2026-12-22T06:19:49Z",
+      "duration_min": 0.7,
+      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/50989176425",
+      "run_number": 34
+    },
+    {
+      "name": "Deploy GitHub Pages",
+      "status": "completed",
+      "conclusion": "success",
       "event": "schedule",
       "branch": "main",
       "created_at": "2026-12-22T06:18:33Z",
-      "duration_min": 0.1,
+      "duration_min": 1.3,
       "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/50988978359",
       "run_number": 29
     },
@@ -864,39 +897,6 @@
       "duration_min": 0.7,
       "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/49074295314",
       "run_number": 19
-    },
-    {
-      "name": "pages build and deployment",
-      "status": "completed",
-      "conclusion": "success",
-      "event": "dynamic",
-      "branch": "gh-pages",
-      "created_at": "2026-12-13T05:27:10Z",
-      "duration_min": 0.4,
-      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/49071677239",
-      "run_number": 23
-    },
-    {
-      "name": "Deploy GitHub Pages",
-      "status": "completed",
-      "conclusion": "success",
-      "event": "push",
-      "branch": "main",
-      "created_at": "2026-12-13T05:26:25Z",
-      "duration_min": 0.8,
-      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/49071618156",
-      "run_number": 18
-    },
-    {
-      "name": "pages build and deployment",
-      "status": "completed",
-      "conclusion": "success",
-      "event": "dynamic",
-      "branch": "gh-pages",
-      "created_at": "2026-12-13T04:11:08Z",
-      "duration_min": 0.6,
-      "html_url": "https://github.com/srikanthlogic/TNGazette/actions/runs/49065311387",
-      "run_number": 22
     }
   ],
   "artifacts": [
@@ -904,35 +904,35 @@
       "file": "tngazette.db",
       "size_bytes": 21491712,
       "size": "20.5 MB",
-      "sha256": "65eaa46ed42528cea6a9beb80d1a14b6380ac4bde4e88aaf33acc4e9dee98377",
-      "modified_in_git": "2026-12-21",
+      "sha256": "4a37aaa9fd79972e9b1b65261b681bcb9abdddb4233cfe9a2fc49e029e5f7dda",
+      "modified_in_git": "2026-12-28",
       "url": "artifacts/tngazette.db",
       "kind": "SQLite DB"
     },
     {
       "file": "ExtraOrdinaryGazattes.csv",
-      "size_bytes": 7200363,
+      "size_bytes": 7206820,
       "size": "6.9 MB",
-      "sha256": "89a91f8d4b454660ba5778949a7ac7fdbcfb74a4aecc0078ccb56e5e3f07c3f6",
-      "modified_in_git": "2026-12-21",
+      "sha256": "dec274f523ae007094898feaa99b17469b0db8f7c6fb3550416904efbd25b1a0",
+      "modified_in_git": "2026-12-28",
       "url": "artifacts/ExtraOrdinaryGazattes.csv",
       "kind": "CSV export"
     },
     {
       "file": "Gazattes.csv",
-      "size_bytes": 4979809,
-      "size": "4.7 MB",
-      "sha256": "c3a64c0891ad779da25ff0c9e2925864bf82bbab9a1eea57130071e56b8a5085",
-      "modified_in_git": "2026-12-21",
+      "size_bytes": 4986254,
+      "size": "4.8 MB",
+      "sha256": "ca2d6a909962945ab69337fa08f06dc018403eee5f6d1c5a7796e7437b423de3",
+      "modified_in_git": "2026-12-28",
       "url": "artifacts/Gazattes.csv",
       "kind": "CSV export"
     },
     {
       "file": "GazatteIssues.csv",
-      "size_bytes": 867721,
-      "size": "847.4 KB",
-      "sha256": "5c96ef5007805743577aa7ae29ac1b9a51a181c978a5bb864a9497b1dfbb8252",
-      "modified_in_git": "2026-12-21",
+      "size_bytes": 867989,
+      "size": "847.6 KB",
+      "sha256": "b94e34358c7e269f1faefdce7f2b51892c2f4b9a0992ebaea71f728986b6a798",
+      "modified_in_git": "2026-12-28",
       "url": "artifacts/GazatteIssues.csv",
       "kind": "CSV export"
     },
@@ -967,25 +967,25 @@
       "file": "REPORT.txt",
       "size_bytes": 3693,
       "size": "3.6 KB",
-      "sha256": "1d8a880797adf63fcef674ef8b23c7ce7b29f165342621cc8101955910ae3cf3",
-      "modified_in_git": "2026-12-21",
+      "sha256": "5a7d2926f4906aee86b7e5406e3274d30947d16cf01a15ddde1c926ea609ea71",
+      "modified_in_git": "2026-12-28",
       "url": "artifacts/REPORT.txt",
       "kind": "Report"
     },
     {
       "file": "catalog.jsonl.gz",
-      "size_bytes": 1990865,
+      "size_bytes": 1992286,
       "size": "1.9 MB",
-      "sha256": "ece95095cc86049eac3680b683e5e1c9c493b3e36c5c6cc79c0106f490c849dd",
+      "sha256": "c65bf20662d6bbafb34c7a452324d4be5ac1a4705e78cb38df46cf3b0923e648",
       "modified_in_git": null,
       "url": "artifacts/catalog.jsonl.gz",
       "kind": "JSONL (gzip) catalog"
     },
     {
       "file": "go/index.json",
-      "size_bytes": 5345944,
+      "size_bytes": 5347486,
       "size": "5.1 MB",
-      "sha256": "5a67490c7bb59d873898d7d21c80881e6c9f78eea2d2a2bcc5524a088f3412af",
+      "sha256": "620c2b62cabaee105b80bc2d6c329196204371af72e64d2ff9cfacc9cd15cae2",
       "modified_in_git": null,
       "url": "go/index.json",
       "kind": "G.O. index (JSON)"
@@ -996,12 +996,22 @@
     "detail": "HTTP 200 at build time"
   },
   "embeddings": {
-    "documents": 20374,
+    "documents": 20385,
     "issuers": 1205,
-    "embeddings_bytes": 5215744
+    "embeddings_bytes": 5218560
   },
   "landing": {
     "samples": [
+      {
+        "issue_no": 538,
+        "issue_date": "2026-12-22",
+        "gazette_number": "Part II - Section 1",
+        "subject": "Disaster Management \u2013 Deficit Rainfall During Northeast Monsoon 2026 \u2013 Declaration of 24 Districts in the State of Tamil Nadu as affected by Drought - in the First Phase \u2013 Sanction of an initial allocation of Rs.1000 Crores - orders \u2013 issued.",
+        "department": "Revenue and Disaster Management Department",
+        "url": "https://www.stationeryprinting.tn.gov.in/extraordinary/2026/538_Ex_II_1_2026.pdf",
+        "wayback_url": null,
+        "http_status": 200
+      },
       {
         "issue_no": 534,
         "issue_date": "2026-12-18",
@@ -1013,22 +1023,12 @@
         "http_status": 200
       },
       {
-        "issue_no": 527,
-        "issue_date": "2026-12-12",
-        "gazette_number": "Part II - Section 1",
-        "subject": "LEGISLATIVE ASSEMBLY SECRETARIAT -- DISQUALIFICATION PETITION DATED 13.05.2026",
-        "department": "Legislative Assembly Department",
-        "url": "https://www.stationeryprinting.tn.gov.in/extraordinary/2026/527_Ex_II_1_2026.pdf",
-        "wayback_url": null,
-        "http_status": 200
-      },
-      {
-        "issue_no": 522,
-        "issue_date": "2026-12-10",
+        "issue_no": 531,
+        "issue_date": "2026-12-17",
         "gazette_number": "Part II - Section 2",
-        "subject": "Disqualification of 7th ward member V.Sathanur village panchayat, Vikravandi Panchayat Union, Villupuram district under the Tamil Nadu panchayats act, 1994.",
-        "department": "Rural Development and Panchayat Raj Department",
-        "url": "https://www.stationeryprinting.tn.gov.in/extraordinary/2026/522_Ex_II_2_2026.pdf",
+        "subject": "SOCIAL WELFARE AND WOMEN EMPOWERMENT DEPARTMENT--Direction of Hon\u2019ble Supreme Court of India Recognised Welfare institutions/Organisations in accordance with the Explanation of the Immoral Traffic (Prevention) Act,1956 (Central Act 104 of 1956)",
+        "department": "Social Welfare and Nutritious Meal Programme Department",
+        "url": "https://www.stationeryprinting.tn.gov.in/extraordinary/2026/531_Ex_II_2_2026.pdf",
         "wayback_url": null,
         "http_status": 200
       }
@@ -1067,14 +1067,14 @@
   ],
   "catalog": {
     "schema_version": 1,
-    "generated_at": "2026-12-22T06:19:42.143481+00:00",
-    "db_sha256": "65eaa46ed42528cea6a9beb80d1a14b6380ac4bde4e88aaf33acc4e9dee98377",
+    "generated_at": "2026-12-28T17:39:39.922213+00:00",
+    "db_sha256": "4a37aaa9fd79972e9b1b65261b681bcb9abdddb4233cfe9a2fc49e029e5f7dda",
     "totals": {
-      "entries": 20374,
-      "extraordinary": 12177,
-      "gazettes": 8197,
-      "distinct_pdfs": 16474,
-      "reachable": 20225,
+      "entries": 20385,
+      "extraordinary": 12181,
+      "gazettes": 8204,
+      "distinct_pdfs": 16485,
+      "reachable": 20236,
       "unreachable": 149
     },
     "years": {
@@ -1277,34 +1277,34 @@
         "sha256": "004c56d2b0851eeae52bbba7db5be4cdef859670926dead2eee1b6045c4bf729"
       },
       "2026": {
-        "entries": 948,
-        "extraordinary": 528,
-        "gazettes": 420,
-        "reachable": 948,
+        "entries": 959,
+        "extraordinary": 532,
+        "gazettes": 427,
+        "reachable": 959,
         "unreachable": 0,
-        "distinct_pdfs": 945,
+        "distinct_pdfs": 956,
         "file": "catalog/2026.json",
-        "bytes": 804901,
-        "sha256": "ba3780665ce39b8289421d2f142507ddec35af4d65e605770dc34167babbc879"
+        "bytes": 814039,
+        "sha256": "63307a087bbfe24e54a3360eb80322387a22baa2cbe3a1aea3a86d2297eb8209"
       }
     },
     "catalog_jsonl_gz": {
       "file": "artifacts/catalog.jsonl.gz",
-      "bytes": 1990865,
-      "sha256": "ece95095cc86049eac3680b683e5e1c9c493b3e36c5c6cc79c0106f490c849dd",
-      "uncompressed_bytes": 16712735
+      "bytes": 1992286,
+      "sha256": "c65bf20662d6bbafb34c7a452324d4be5ac1a4705e78cb38df46cf3b0923e648",
+      "uncompressed_bytes": 16721873
     },
     "notes": "One row per notification/entry; never dedupe by URL. Gazette subject is a content excerpt. reachable = live (HTTP 200) or Wayback-backed. No PDF text is included \u2014 links + metadata only."
   },
   "go_index": {
     "schema_version": 1,
-    "generated_at": "2026-12-22T06:19:42.893520+00:00",
-    "db_sha256": "65eaa46ed42528cea6a9beb80d1a14b6380ac4bde4e88aaf33acc4e9dee98377",
+    "generated_at": "2026-12-28T17:39:40.486898+00:00",
+    "db_sha256": "4a37aaa9fd79972e9b1b65261b681bcb9abdddb4233cfe9a2fc49e029e5f7dda",
     "totals": {
-      "go_entries": 7038,
-      "references": 7262,
-      "rows_scanned": 7042,
-      "rows_parsed": 6932,
+      "go_entries": 7040,
+      "references": 7264,
+      "rows_scanned": 7044,
+      "rows_parsed": 6934,
       "parse_rate": 0.9844
     },
     "years": {
@@ -1327,11 +1327,11 @@
       "2023": 270,
       "2024": 214,
       "2025": 750,
-      "2026": 337
+      "2026": 339
     },
     "file": "go/index.json",
-    "bytes": 5345944,
-    "sha256": "5a67490c7bb59d873898d7d21c80881e6c9f78eea2d2a2bcc5524a088f3412af",
+    "bytes": 5347486,
+    "sha256": "620c2b62cabaee105b80bc2d6c329196204371af72e64d2ff9cfacc9cd15cae2",
     "notes": "G.O.s published in the gazette, parsed from notification references. Not a complete tn.gov.in G.O. archive. Always verify in the linked PDF."
   }
 }
